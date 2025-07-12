@@ -1,9 +1,9 @@
-NAME = philo
+NAME = cub3d
 
-SRC = main.c
+SRC = main.c helper.c get_next_line.c ft_split.c 
 OBJ = $(SRC:.c=.o)
 
-FLAGS = -Wall -Wextra -Werror
+FLAGS = -Wall -Wextra -Werror -fsanitize=address -g
 CC = cc 
 
 all : $(NAME)
