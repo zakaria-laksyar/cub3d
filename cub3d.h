@@ -24,14 +24,17 @@ char	*ft_substr(char const *s, unsigned int start, size_t len);
 int		ft_strcmp(const char *s1, const char *s2);
 char	*ft_strndup(char const *str, size_t len);
 char	*ft_strjoin(char *s1, const char *s2);
+int     count_word(char const *str, char c);
 char	*ft_strrchr(const char *str, int c);
 char	**ft_split(char const *s, char c);
 char	*ft_strchr(const char *s, int c);
+char	**ft_free(char **ft_split_res);
 void	ft_putendl_fd(char *s, int fd);
 int		ft_check(char *str, char c);
 char	*ft_strdup(const char *s1);
 size_t	ft_strlen(const char *s);
 long	ft_atoi(const char *str);
 char	*get_next_line(int fd);
+int     parsing(char *file);
 
 #endif

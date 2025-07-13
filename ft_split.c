@@ -12,11 +12,15 @@
 
 #include "cub3d.h"
 
-char	**ft_free(char **ft_split_res, int count)
+char	**ft_free(char **ft_split_res)
 {
-	while (count--)
+	int	i;
+
+	i = 0;
+	while (ft_split_res[i])
 	{
-		free(ft_split_res[count]);
+		free(ft_split_res[i]);
+		i++;
 	}
 	free(ft_split_res);
 	return (NULL);
@@ -99,7 +103,7 @@ char	**ft_split(char const *s, char c)
 			break ;
 		p[index] = ft_strndup(&s[i], ft_strlenword((char *)&s[i], c));
 		if (!p[index])
-			return (ft_free(p, index));
+			return (ft_free(p));
 		i += ft_strlenword((char *)&s[i], c);
 		index++;
 	}

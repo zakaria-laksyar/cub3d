@@ -1,9 +1,9 @@
 NAME = cub3d
 
-SRC = main.c helpers.c helpers1.c get_next_line.c ft_split.c 
+SRC = main.c parsing.c helpers.c helpers1.c get_next_line.c ft_split.c 
 OBJ = $(SRC:.c=.o)
 
-FLAGS = -Wall -Wextra -Werror -fsanitize=address -g
+FLAGS = -Wall -Wextra -Werror #-fsanitize=address -g
 CC = cc 
 
 all : $(NAME)
