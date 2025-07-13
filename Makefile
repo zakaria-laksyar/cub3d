@@ -1,6 +1,6 @@
 NAME = cub3d
 
-SRC = main.c helper.c get_next_line.c ft_split.c 
+SRC = main.c helpers.c helpers1.c get_next_line.c ft_split.c 
 OBJ = $(SRC:.c=.o)
 
 FLAGS = -Wall -Wextra -Werror -fsanitize=address -g

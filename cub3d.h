@@ -6,7 +6,7 @@
 /*   By: zalaksya <zalaksya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 16:32:43 by zalaksya          #+#    #+#             */
-/*   Updated: 2025/07/12 17:53:43 by zalaksya         ###   ########.fr       */
+/*   Updated: 2025/07/13 11:31:08 by zalaksya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,7 @@
 # include "unistd.h"
 # include "stdlib.h"
 # include "fcntl.h"
+# include "limits.h"
 # define BUFFER_SIZE 100
 
 char	*ft_substr(char const *s, unsigned int start, size_t len);
@@ -26,8 +27,11 @@ char	*ft_strjoin(char *s1, const char *s2);
 char	*ft_strrchr(const char *str, int c);
 char	**ft_split(char const *s, char c);
 char	*ft_strchr(const char *s, int c);
+void	ft_putendl_fd(char *s, int fd);
+int		ft_check(char *str, char c);
 char	*ft_strdup(const char *s1);
 size_t	ft_strlen(const char *s);
+long	ft_atoi(const char *str);
 char	*get_next_line(int fd);
 
 #endif
