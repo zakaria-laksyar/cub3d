@@ -5,6 +5,7 @@
 		"stdlib.h": "c",
 		"unistd.h": "c",
 		"stdio.h": "c",
-		"limits.h": "c"
+		"limits.h": "c",
+		"algorithm": "c"
 	}
 }

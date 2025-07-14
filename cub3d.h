@@ -6,7 +6,7 @@
 /*   By: zalaksya <zalaksya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 16:32:43 by zalaksya          #+#    #+#             */
-/*   Updated: 2025/07/14 11:45:17 by zalaksya         ###   ########.fr       */
+/*   Updated: 2025/07/14 17:06:21 by zalaksya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,6 +45,7 @@ typedef struct s_cub
 # define BUFFER_SIZE 100
 
 char	*ft_substr(char const *s, unsigned int start, size_t len);
+int		check_direction_and_color(char **str, t_cub *cub, int *i);
 int		ft_strcmp(const char *s1, const char *s2);
 char	*ft_strndup(char const *str, size_t len);
 char	*ft_strjoin(char *s1, const char *s2);
@@ -57,8 +58,17 @@ char	**ft_free(char **ft_split_res);
 void	ft_putendl_fd(char *s, int fd);
 int		ft_check(char *str, char c);
 char	*ft_strdup(const char *s1);
+int		check_elements(char *str);
+int check_north_texture(char *str, t_cub *cub);
+int merge_floor_color(char *str, t_cub *cub);
 size_t	ft_strlen(const char *s);
+int merge_ceiling_color(char *str, t_cub *cub);
 long	ft_atoi(const char *str);
 char	*get_next_line(int fd);
+int check_south_texture(char *str, t_cub *cub);
+int		count_coma(char *str);
+int check_west_texture(char *str, t_cub *cub);
+int		ft_open(char *str);
+int check_east_texture(char *str, t_cub *cub);
 
 #endif

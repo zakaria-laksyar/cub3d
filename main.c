@@ -6,7 +6,7 @@
 /*   By: zalaksya <zalaksya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 14:24:19 by zalaksya          #+#    #+#             */
-/*   Updated: 2025/07/14 11:38:11 by zalaksya         ###   ########.fr       */
+/*   Updated: 2025/07/14 17:31:35 by zalaksya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,9 +38,10 @@ int	main(int ac, char **av)
 
 	cub = malloc(sizeof(t_cub));
 	if (!init(cub))
-		return (0);
+		return (1);
 	if (ac != 2)
-		return (0);
-	parsing(av[1], cub);
-	return (1);
+		return (1);
+	if (parsing(av[1], cub))
+		return (1);
+	return (0);
 }

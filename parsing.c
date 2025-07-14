@@ -6,7 +6,7 @@
 /*   By: zalaksya <zalaksya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/13 09:45:31 by zalaksya          #+#    #+#             */
-/*   Updated: 2025/07/14 12:49:08 by zalaksya         ###   ########.fr       */
+/*   Updated: 2025/07/14 17:10:47 by zalaksya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,7 +54,6 @@ int	check_elements(char *str)
 		|| !ft_strcmp(str, "F") || !ft_strcmp(str, "C"));
 }
 
-
 int ft_open(char *str)
 {
 	int	fd;
@@ -83,91 +82,10 @@ int	count_coma(char *str)
 	return (1);	
 }
 
-int	check_direction_and_color(char *str, t_cub *cub)
-{
-	char	**s;
-	char	**b;
-
-	s = NULL;
-	b = NULL;
-	b = ft_split(str, ' ');
-	if (!check_elements(b[0]))
-		return (ft_free(b), 1);
-	if (!ft_strcmp(b[0], "F"))
-	{
-		cub->check->total++;
-		if (cub->check->f)
-			return (ft_putendl_fd("Error : double direction", 2), 0);
-		cub->check->f = 1;
-		if (count_word(b[1], ',') != 3)
-			return (ft_putendl_fd("Error : invalid rgb", 2), ft_free(b),  0);
-		s = ft_split(b[1], ',');
-		if (s[3] != NULL)
-			return (ft_putendl_fd("Error : invalid rgb", 2), ft_free(b), ft_free(s), 0);
-		cub->data->f_var = (ft_atoi(s[0]) << 16) | (ft_atoi(s[1]) << 8) | ft_atoi(s[2]);
-		ft_free(s);
-	}
-	else if (!ft_strcmp(b[0], "C"))
-	{
-		cub->check->total++;
-		if (cub->check->c)
-			return (ft_putendl_fd("Error : double direction", 2), 0);
-		cub->check->c = 1;
-		if (!count_coma(b[1]) && count_word(b[1], ',') != 3)
-			return (ft_putendl_fd("Error : invalid rgb", 2), ft_free(b),  0);
-		s = ft_split(b[1], ',');
-		if (s[3] != NULL)
-			return (ft_putendl_fd("Error : invalid rgb", 2), ft_free(b), ft_free(s), 0);
-		cub->data->c_var = (ft_atoi(s[0]) << 16) | (ft_atoi(s[1]) << 8) | ft_atoi(s[2]);
-		ft_free(s);
-	}
-
-	
-	// else if (!ft_strcmp(b[0], "NO"))
-	// {
-	// 	cub->check->total++;
-	// 	if (cub->check->no)
-	// 		return (ft_putendl_fd("Error : double direction", 2), 0);
-	// 	cub->check->no = 1;
-	// 	if (!ft_open(b[1]))
-	// 		return (ft_free(b), 0);
-	// }
-	// else if (!ft_strcmp(b[0], "SO"))
-	// {
-	// 	cub->check->total++;
-	// 	if (cub->check->so)
-	// 		return (ft_putendl_fd("Error : double direction", 2), 0);
-	// 	cub->check->so = 1;
-	// 	if (!ft_open(b[1]))
-	// 		return (ft_free(b), 0);
-	// }
-	// else if(!ft_strcmp(b[0], "WE"))
-	// {
-	// 	cub->check->total++;
-	// 	if (cub->check->we)
-	// 		return (ft_putendl_fd("Error : double direction", 2), 0);
-	// 	cub->check->we = 1;
-	// 	if (!ft_open(b[1]))
-	// 		return (ft_free(b), 0);
-	// }
-	// else if(!ft_strcmp(b[0], "EA"))
-	// {
-	// 	cub->check->total++;
-	// 	if (cub->check->ea)
-	// 		return (ft_putendl_fd("Error : double direction", 2), 0);
-	// 	cub->check->ea = 1;
-	// 	if (!ft_open(b[1]))
-	// 		return (ft_free(b), 0);
-	// }
-	if (cub->check->total > 6)
-		return (ft_free(b), 0);
-	return (ft_free(b), 1);
-}
-
 int validate_map(char c)
 {
 	return (c == '1' || c == '0' || c == 'W'
-		|| c == 'N' || c == 'S' || c == 'E');
+		|| c == 'N' || c == 'S' || c == 'E' || c == ' ');
 }
 
 int check_lines(char *str)
@@ -202,15 +120,14 @@ int parce_the_map(char *str, t_cub *cub)
 
 	i = 0;
 	s = ft_split(str, '\n');
-	while (s[i])
-	{	
-		if (!check_direction_and_color(s[i], cub))
+	if (!check_direction_and_color(s, cub, &i))
+		return (ft_free(s), 0);
+	else
+	{
+		if (!check_map(s, &i))
 			return (ft_free(s), 0);
-		else if (validate_map(s[i][0]) && !check_map(s, &i))
-			return (ft_free(s), 0);
-		i++;
+		return (1);
 	}
-	
 	return (ft_free(s), 1);
 }
 
