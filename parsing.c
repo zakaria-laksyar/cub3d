@@ -6,7 +6,7 @@
 /*   By: zalaksya <zalaksya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/13 09:45:31 by zalaksya          #+#    #+#             */
-/*   Updated: 2025/07/13 12:00:55 by zalaksya         ###   ########.fr       */
+/*   Updated: 2025/07/14 12:49:08 by zalaksya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,86 +47,155 @@ char *read_and_join(int fd)
 	return (joined);
 }
 
-int sheft_bytes(long n, int size)
+int	check_elements(char *str)
 {
-	int i = 0;
-	while(i < size)
-	{
-		n = n & (1 << i);
-		i++;
-	}
-	return (n);
-}
-int sheft_nyte(long n, int size)
-{
-	unsigned	int var;
-	int i = 0;
-	var = 0;
-	while(i < size)
-	{
-		var |= (1 << n);
-		i++;
-	}
-	return (n);
+	return (!ft_strcmp(str, "NO") || !ft_strcmp(str, "SO")
+		|| !ft_strcmp(str, "WE") || !ft_strcmp(str, "EA")
+		|| !ft_strcmp(str, "F") || !ft_strcmp(str, "C"));
 }
 
-int	parce_colors(char **s)
-{
-	puts("jwvgfuwefwefvweiyfdhwefwegdue");
-	int	i;
-	long	n;
 
-	i = 0;
-	n = 0;
-	while (s[i])
-	{
-		n = ft_atoi(s[i]);
-		if (n > 255 || n < 0)
-			return (0);
-		sheft_bytes(n, 0);
-		sheft_nyte(n, 0);
-		i++;
-	}
-	i = 0;
+int ft_open(char *str)
+{
+	int	fd;
+	fd = open(str, O_RDONLY);
+	if (fd < 0)
+		return (ft_putendl_fd("Error : failed to open texture", 2), 0);
+	close(fd);
 	return (1);
 }
 
-int	check_direction_and_color(char *str)
+int	count_coma(char *str)
 {
-	// int		fd;
+	int	i;
+	int	j;
+
+	i = 0;
+	j = 0;
+	while (str[i])
+	{
+		if (str[i] == ',')
+			j++;
+		i++;
+	}
+	if (j != 2)
+		return (0);
+	return (1);	
+}
+
+int	check_direction_and_color(char *str, t_cub *cub)
+{
 	char	**s;
 	char	**b;
 
-	// fd = 0;
 	s = NULL;
-	int i =0;
 	b = NULL;
 	b = ft_split(str, ' ');
-	while (b[i])
+	if (!check_elements(b[0]))
+		return (ft_free(b), 1);
+	if (!ft_strcmp(b[0], "F"))
 	{
-		
-		
-		// if (!ft_strcmp(b[0], "NO") || !ft_strcmp(b[0], "SO") || !ft_strcmp(b[0], "WE") || !ft_strcmp(b[0], "EA"))
-		// fd = open(b[1], O_RDONLY);
-		// if (fd < 0)
-		// 	return (0);
-		// close(fd);
-		if (!ft_strcmp(b[i], "F") || !ft_strcmp(b[i], "C"))
-		{
-			puts("weee");
-			if (ft_check(b[i + 1], ' ') && count_word(b[i + 1], ','))
-				return (puts("ay ay "), 0);
-			s = ft_split(b[1], ',');
-			if (s[4] != NULL)
-				return (puts("WA"), exit(1), 0);
-			parce_colors(s);
-		}
-		i++;
+		cub->check->total++;
+		if (cub->check->f)
+			return (ft_putendl_fd("Error : double direction", 2), 0);
+		cub->check->f = 1;
+		if (count_word(b[1], ',') != 3)
+			return (ft_putendl_fd("Error : invalid rgb", 2), ft_free(b),  0);
+		s = ft_split(b[1], ',');
+		if (s[3] != NULL)
+			return (ft_putendl_fd("Error : invalid rgb", 2), ft_free(b), ft_free(s), 0);
+		cub->data->f_var = (ft_atoi(s[0]) << 16) | (ft_atoi(s[1]) << 8) | ft_atoi(s[2]);
+		ft_free(s);
 	}
-		return (1);
+	else if (!ft_strcmp(b[0], "C"))
+	{
+		cub->check->total++;
+		if (cub->check->c)
+			return (ft_putendl_fd("Error : double direction", 2), 0);
+		cub->check->c = 1;
+		if (!count_coma(b[1]) && count_word(b[1], ',') != 3)
+			return (ft_putendl_fd("Error : invalid rgb", 2), ft_free(b),  0);
+		s = ft_split(b[1], ',');
+		if (s[3] != NULL)
+			return (ft_putendl_fd("Error : invalid rgb", 2), ft_free(b), ft_free(s), 0);
+		cub->data->c_var = (ft_atoi(s[0]) << 16) | (ft_atoi(s[1]) << 8) | ft_atoi(s[2]);
+		ft_free(s);
+	}
+
+	
+	// else if (!ft_strcmp(b[0], "NO"))
+	// {
+	// 	cub->check->total++;
+	// 	if (cub->check->no)
+	// 		return (ft_putendl_fd("Error : double direction", 2), 0);
+	// 	cub->check->no = 1;
+	// 	if (!ft_open(b[1]))
+	// 		return (ft_free(b), 0);
+	// }
+	// else if (!ft_strcmp(b[0], "SO"))
+	// {
+	// 	cub->check->total++;
+	// 	if (cub->check->so)
+	// 		return (ft_putendl_fd("Error : double direction", 2), 0);
+	// 	cub->check->so = 1;
+	// 	if (!ft_open(b[1]))
+	// 		return (ft_free(b), 0);
+	// }
+	// else if(!ft_strcmp(b[0], "WE"))
+	// {
+	// 	cub->check->total++;
+	// 	if (cub->check->we)
+	// 		return (ft_putendl_fd("Error : double direction", 2), 0);
+	// 	cub->check->we = 1;
+	// 	if (!ft_open(b[1]))
+	// 		return (ft_free(b), 0);
+	// }
+	// else if(!ft_strcmp(b[0], "EA"))
+	// {
+	// 	cub->check->total++;
+	// 	if (cub->check->ea)
+	// 		return (ft_putendl_fd("Error : double direction", 2), 0);
+	// 	cub->check->ea = 1;
+	// 	if (!ft_open(b[1]))
+	// 		return (ft_free(b), 0);
+	// }
+	if (cub->check->total > 6)
+		return (ft_free(b), 0);
+	return (ft_free(b), 1);
 }
 
-int parce_the_map(char *str)
+int validate_map(char c)
+{
+	return (c == '1' || c == '0' || c == 'W'
+		|| c == 'N' || c == 'S' || c == 'E');
+}
+
+int check_lines(char *str)
+{
+	int	i;
+
+	i = 0;
+	while (str[i])
+	{
+		if(!validate_map(str[i]))
+			return (ft_putendl_fd("Error : invalid map", 2), 0);
+		i++;
+	}
+	return (1);
+}
+
+int check_map(char **str, int *i)
+{
+	while (str[*i])
+	{
+		if (!check_lines(str[*i]))
+			return (0);
+		(*i)++;
+	}
+	return (1);
+}
+
+int parce_the_map(char *str, t_cub *cub)
 {
 	char	**s;
 	int		i;
@@ -134,18 +203,18 @@ int parce_the_map(char *str)
 	i = 0;
 	s = ft_split(str, '\n');
 	while (s[i])
-	{
-		
-		if (!check_direction_and_color(s[i]))
+	{	
+		if (!check_direction_and_color(s[i], cub))
+			return (ft_free(s), 0);
+		else if (validate_map(s[i][0]) && !check_map(s, &i))
 			return (ft_free(s), 0);
 		i++;
 	}
-
-	return (ft_free(s), 0);
 	
+	return (ft_free(s), 1);
 }
 
-int	parsing(char *file)
+int	parsing(char *file, t_cub *cub)
 {
 	char	*str;
 	int		fd;
@@ -156,7 +225,8 @@ int	parsing(char *file)
 	if (fd == -1)
 		return (0);
 	str = read_and_join(fd);
-	parce_the_map(str);
+	if (!parce_the_map(str, cub))
+		return (0);
 	free(str);
 	return (1);
 }
