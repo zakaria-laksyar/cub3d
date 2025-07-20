@@ -6,27 +6,13 @@
 /*   By: zalaksya <zalaksya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/04 11:53:30 by zalaksya          #+#    #+#             */
-/*   Updated: 2025/07/19 17:05:45 by zalaksya         ###   ########.fr       */
+/*   Updated: 2025/07/20 13:46:45 by zalaksya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-static int	ft_chek(char const *str, char c)
-{
-	int	i;
-
-	i = 0;
-	while (str[i])
-	{
-		if (str[i] == c)
-			return (1);
-		i++;
-	}
-	return (0);
-}
-
-char	*ft_strtrim(char const *s1, char const *set)
+char	*ft_strtrim(char *s1, char *set)
 {
 	int	start;
 	int	end;
@@ -37,11 +23,11 @@ char	*ft_strtrim(char const *s1, char const *set)
 		return (NULL);
 	if (!set)
 		return (ft_strdup(s1));
-	while (s1[start] && ft_chek(set, s1[start]))
+	while (s1[start] && ft_check(set, s1[start]))
 		start++;
 	len = ft_strlen(s1);
 	end = len - 1;
-	while (end > start && ft_chek(set, s1[end]))
+	while (end > start && ft_check(set, s1[end]))
 		end--;
 	if (start >= end)
 		return (ft_strdup(""));
