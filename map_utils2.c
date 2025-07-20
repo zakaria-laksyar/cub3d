@@ -6,7 +6,7 @@
 /*   By: zalaksya <zalaksya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/20 14:00:31 by zalaksya          #+#    #+#             */
-/*   Updated: 2025/07/20 14:07:38 by zalaksya         ###   ########.fr       */
+/*   Updated: 2025/07/20 14:13:03 by zalaksya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,6 +26,11 @@ int	check_file_name(char *file)
 		return (1);
 	return (0);
 }
+
+
+
+
+
 
 int start_map(char *str)
 {
