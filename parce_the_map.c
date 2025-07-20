@@ -6,7 +6,7 @@
 /*   By: zalaksya <zalaksya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/14 15:59:30 by zalaksya          #+#    #+#             */
-/*   Updated: 2025/07/14 17:42:31 by zalaksya         ###   ########.fr       */
+/*   Updated: 2025/07/20 10:53:13 by zalaksya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,27 +58,66 @@ int parce_direction(char *key, char *value, t_cub *cub)
 	return (1);
 }
 
-int	check_direction_and_color(char **str, t_cub *cub, int *i)
+int	is_space(char c)
 {
-	char	**s;
-	char	**b;
+	return (c == ' ' || c == '\t');
+}
 
-	s = NULL;
-	b = NULL;
-	int k;
-	
-	k = 0;
-	while(str[*i])
+char	*extract_key(char *str, int *i)
+{
+	int	start;
+
+	start = 0;
+	while (str[*i] && str[*i] != '\n')
 	{
-		b = ft_split(str[*i], ' ');
-		if (!check_elements(b[0]))
-			return (ft_free(b), 1);
-		if (!parce_colors(b[0], b[1], cub))
-			return (ft_free(b), 0);
-		if (!parce_direction(b[0], b[1], cub))
-			return (ft_free(b), 0);
-		ft_free(b);
+		while (str[*i] && is_space(str[*i]))
+			(*i)++;
+		if (str[*i])
+		{
+			start = *i;
+			while (str[*i] && !is_space(str[*i]) && str[*i] != '\n')
+				(*i)++;
+			if (*i != start)
+				return (ft_strndup(&str[start], *i - start));
+			return (NULL);
+		}
 		(*i)++;
 	}
-	return (1);
+	return (NULL);
+	
+}
+
+char	*extract_value(char *str, int *i)
+{
+	int	start;
+
+	start = 0;
+	while (str[*i] && str[*i] != '\n')
+	{
+		while (str[*i] && is_space(str[*i]))
+			(*i)++;
+		if (str[*i])
+		{
+			start = *i;
+			while (str[*i] && str[*i] != '\n')
+				(*i)++;
+			if (*i != start)
+				return (ft_strndup(&str[start], *i - start));
+			return (NULL);
+		}
+		(*i)++;
+	}
+	return (NULL);
+	
+}
+
+int is_direction(char *str)
+{
+	return (!ft_strcmp(str, "NO") || !ft_strcmp(str, "SO")
+		|| !ft_strcmp(str, "WE") || !ft_strcmp(str, "EA"));
+}
+
+int is_color(char *str)
+{
+	return (!ft_strcmp(str, "F") || !ft_strcmp(str, "C"));
 }

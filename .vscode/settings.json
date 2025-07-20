@@ -6,6 +6,7 @@
 		"unistd.h": "c",
 		"stdio.h": "c",
 		"limits.h": "c",
-		"algorithm": "c"
+		"algorithm": "c",
+		"sstream": "c"
 	}
 }

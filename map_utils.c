@@ -6,7 +6,7 @@
 /*   By: zalaksya <zalaksya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/14 16:59:11 by zalaksya          #+#    #+#             */
-/*   Updated: 2025/07/14 17:04:42 by zalaksya         ###   ########.fr       */
+/*   Updated: 2025/07/18 15:34:14 by zalaksya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,7 @@ int check_north_texture(char *str, t_cub *cub)
 	cub->check->no = 1;
 	if (!ft_open(str))
 		return (0);
+	cub->check->p_no   = ft_strdup(str);
 	return (1);
 }
 
@@ -31,6 +32,7 @@ int check_south_texture(char *str, t_cub *cub)
 	cub->check->so = 1;
 	if (!ft_open(str))
 		return (0);
+	cub->check->p_so = ft_strdup(str);
 	return (1);
 }
 
@@ -42,6 +44,7 @@ int check_west_texture(char *str, t_cub *cub)
 	cub->check->we = 1;
 	if (!ft_open(str))
 		return (0);
+	cub->check->p_we = ft_strdup(str);
 	return (1);
 }
 
@@ -53,5 +56,6 @@ int check_east_texture(char *str, t_cub *cub)
 	cub->check->ea = 1;
 	if (!ft_open(str))
 		return (0);
+	cub->check->p_ea = ft_strdup(str);
 	return (1);
 }
