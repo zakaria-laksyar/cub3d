@@ -6,7 +6,7 @@
 /*   By: zalaksya <zalaksya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 16:32:43 by zalaksya          #+#    #+#             */
-/*   Updated: 2025/07/21 10:57:15 by zalaksya         ###   ########.fr       */
+/*   Updated: 2025/07/21 17:06:01 by zalaksya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,20 +19,10 @@
 # include "fcntl.h"
 # include "limits.h"
 
-typedef struct s_data
-{
-	unsigned int	c_var;
-	unsigned int	f_var;
-}	t_data;
-
 typedef struct s_check
 {
 	int		total;
 	int		no;
-	char	*p_ea;
-	char	*p_so;
-	char	*p_we;
-	char	*p_no;
 	int		so;
 	int		we;
 	int		ea;
@@ -42,12 +32,19 @@ typedef struct s_check
 
 typedef struct s_map
 {
-	char	**map;
+	int				p_x;
+	int				p_y;
+	unsigned int	c_color;
+	unsigned int	f_color;
+	char			*p_ea;
+	char			*p_so;
+	char			*p_we;
+	char			*p_no;
+	char			**map;
 }	t_map;
 
 typedef struct s_cub
 {
-	t_data	*data;
 	t_check	*check;
 	t_map	*map;
 }	t_cub;

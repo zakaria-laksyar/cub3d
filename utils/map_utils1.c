@@ -6,7 +6,7 @@
 /*   By: zalaksya <zalaksya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/14 17:04:07 by zalaksya          #+#    #+#             */
-/*   Updated: 2025/07/21 09:07:19 by zalaksya         ###   ########.fr       */
+/*   Updated: 2025/07/21 17:06:42 by zalaksya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,7 +56,7 @@ int	merge_floor_color(char *str, t_cub *cub)
 	s = ft_split(str, ',');
 	if (!check_arg(s) || !check_rang(s))
 		return (ft_putendl_fd("Error\n ➜ ibbbbvalid rgb", 2), 0);
-	cub->data->f_var = (ft_atoi(s[0]) << 16)
+	cub->map->f_color = (ft_atoi(s[0]) << 16)
 		| (ft_atoi(s[1]) << 8) | ft_atoi(s[2]);
 	ft_free(s);
 	return (1);
@@ -78,7 +78,7 @@ int	merge_ceiling_color(char *str, t_cub *cub)
 		return (ft_putendl_fd("Error\n ➜ invalid rgb", 2), ft_free(s), 0);
 	if (!check_arg(s) || !check_rang(s))
 		return (ft_putendl_fd("Error\n ➜ invalid rgb", 2), 0);
-	cub->data->c_var = (ft_atoi(s[0]) << 16)
+	cub->map->c_color = (ft_atoi(s[0]) << 16)
 		| (ft_atoi(s[1]) << 8) | ft_atoi(s[2]);
 	ft_free(s);
 	return (1);

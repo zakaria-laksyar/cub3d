@@ -6,7 +6,7 @@
 /*   By: zalaksya <zalaksya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/14 15:59:30 by zalaksya          #+#    #+#             */
-/*   Updated: 2025/07/21 10:56:38 by zalaksya         ###   ########.fr       */
+/*   Updated: 2025/07/21 16:43:19 by zalaksya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -103,7 +103,7 @@ int	parce_map(char *joined, t_cub *cub)
 
 	i = 0;
 	if (!check_content(joined))
-		return (ft_putendl_fd("Error\n ➜ invalid map", 2), 0);
+		return (free(joined), ft_putendl_fd("Error\n ➜ invalid map", 2), 0);
 	while (joined[i])
 	{
 		if ((joined[i] == '\n' && joined[i + 1] == '\n')

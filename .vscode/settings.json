@@ -1,14 +1,6 @@
 {
 	"files.associations": {
-		"cub3b.h": "c",
 		"cub3d.h": "c",
-		"stdlib.h": "c",
-		"unistd.h": "c",
-		"stdio.h": "c",
-		"limits.h": "c",
-		"algorithm": "c",
-		"sstream": "c",
-		"fcntl.h": "c",
-		"__node_handle": "c"
+		"unistd.h": "c"
 	}
 }

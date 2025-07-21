@@ -6,7 +6,7 @@
 /*   By: zalaksya <zalaksya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/13 09:45:31 by zalaksya          #+#    #+#             */
-/*   Updated: 2025/07/21 09:07:19 by zalaksya         ###   ########.fr       */
+/*   Updated: 2025/07/21 17:01:13 by zalaksya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,10 +31,11 @@ int	read_and_parce(int fd, t_cub *cub)
 		free(line);
 		line = NULL;
 	}
-	if (!check_elements_number(cub))
-		return (ft_putendl_fd("Error\n ➜ invalid elements number", 2), 0);
-	parce_map(joined, cub);
 	close(fd);
+	if (!check_elements_number(cub))
+		return (free(joined), ft_putendl_fd("Error\n ➜ invalid elements number", 2), 0);
+	if (!parce_map(joined, cub))
+		return (0);
 	return (1);
 }
 

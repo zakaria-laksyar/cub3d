@@ -6,7 +6,7 @@
 /*   By: zalaksya <zalaksya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/20 14:02:52 by zalaksya          #+#    #+#             */
-/*   Updated: 2025/07/21 09:07:19 by zalaksya         ###   ########.fr       */
+/*   Updated: 2025/07/21 16:40:02 by zalaksya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,7 +62,7 @@ int	join_map(char *str, char **joined)
 	return (ft_putendl_fd("Error\n ➜ invalid map", 2), 0);
 }
 
-int	processe_line(char *str, t_cub *cub, char **joined)
+int	 processe_line(char *str, t_cub *cub, char **joined)
 {
 	char		*key;
 	char		*value;
@@ -76,7 +76,9 @@ int	processe_line(char *str, t_cub *cub, char **joined)
 		return (res);
 	if (!flag)
 	{
+		key = str;
 		str = ft_strtrim(str, " 	\n");
+		free(key);
 		key = extract_key(str, &i);
 		simple_check(key);
 		value = extract_value(str, &i);
