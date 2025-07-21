@@ -6,13 +6,13 @@
 /*   By: zalaksya <zalaksya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 14:24:19 by zalaksya          #+#    #+#             */
-/*   Updated: 2025/07/19 17:08:49 by zalaksya         ###   ########.fr       */
+/*   Updated: 2025/07/20 14:22:30 by zalaksya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-int init(t_cub *cub)
+int	init(t_cub *cub)
 {
 	cub->data = malloc(sizeof(t_data));
 	if (!cub->data)
@@ -42,7 +42,7 @@ int init(t_cub *cub)
 
 int	main(int ac, char **av)
 {
-	t_cub *cub;
+	t_cub	*cub;
 
 	cub = malloc(sizeof(t_cub));
 	if (!init(cub))

@@ -6,7 +6,7 @@
 /*   By: zalaksya <zalaksya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/13 09:45:31 by zalaksya          #+#    #+#             */
-/*   Updated: 2025/07/20 14:03:21 by zalaksya         ###   ########.fr       */
+/*   Updated: 2025/07/21 09:07:19 by zalaksya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,18 +32,19 @@ int	read_and_parce(int fd, t_cub *cub)
 		line = NULL;
 	}
 	if (!check_elements_number(cub))
-		return (ft_putendl_fd("Error \n ➜ invalid elements number", 2), 0);
+		return (ft_putendl_fd("Error\n ➜ invalid elements number", 2), 0);
 	parce_map(joined, cub);
 	close(fd);
 	return (1);
 }
 
-int ft_open(char *str)
+int	ft_open(char *str)
 {
 	int	fd;
+
 	fd = open(str, O_RDONLY);
 	if (fd < 0)
-		return (ft_putendl_fd("Error \n ➜ failed to open texture", 2), 0);
+		return (ft_putendl_fd("Error\n ➜ failed to open texture", 2), 0);
 	close(fd);
 	return (1);
 }
@@ -61,12 +62,12 @@ int	count_coma(char *str)
 			j++;
 		i++;
 	}
-	if (j != 2) 
+	if (j != 2)
 		return (0);
-	return (1);	
+	return (1);
 }
 
-int validate_map(char c)
+int	validate_map(char c)
 {
 	return (c == '1' || c == '0' || c == 'W'
 		|| c == 'N' || c == 'S' || c == 'E'
@@ -84,7 +85,5 @@ int	parsing(char *file, t_cub *cub)
 		return (0);
 	if (!read_and_parce(fd, cub))
 		return (0);
-	// if (!parce_the_map(str, cub))
-	// 	return (0);
 	return (1);
 }

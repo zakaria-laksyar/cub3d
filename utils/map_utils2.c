@@ -6,16 +6,11 @@
 /*   By: zalaksya <zalaksya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/20 14:00:31 by zalaksya          #+#    #+#             */
-/*   Updated: 2025/07/20 14:13:03 by zalaksya         ###   ########.fr       */
+/*   Updated: 2025/07/21 10:56:25 by zalaksya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
-
-int is_color(char *str)
-{
-	return (!ft_strcmp(str, "F") || !ft_strcmp(str, "C"));
-}
 
 int	check_file_name(char *file)
 {
@@ -27,12 +22,7 @@ int	check_file_name(char *file)
 	return (0);
 }
 
-
-
-
-
-
-int start_map(char *str)
+int	start_map(char *str)
 {
 	int	i;
 
@@ -46,28 +36,45 @@ int start_map(char *str)
 		i++;
 	}
 	return (1);
-		
 }
 
-int simple_check(char *str)
+int	simple_check(char *str)
 {
 	if (!is_direction(str) && !is_color(str))
 		return (0);
 	return (1);
 }
 
-int parce_map(char *joined, t_cub *cub)
+int	check_content(char *s)
 {
-	(void)cub;
 	int	i;
+	int	floor;
+	int	wall;
+	int	player;
 
+	floor = 0;
+	player = 0;
+	wall = 0;
 	i = 0;
-	while (joined[i])
+	if (!s)
+		return (0);
+	while (s[i])
 	{
-		if (joined[i] == '\n' && joined[i + 1] == '\n')
-			return (ft_putendl_fd("Error \n ➜ invalid map", 2), 0);
+		if (s[i] == '1')
+			wall++;
+		else if (s[i] == '0')
+			floor++;
+		else if (s[i] == 'N' || s[i] == 'E' || s[i] == 'W' || s[i] == 'S')
+			player++;
 		i++;
 	}
-	cub->map->map = ft_split(joined, '\n');
+	if (!player || !floor || !wall)
+		return (0);
 	return (1);
+}
+
+int	is_direction(char *str)
+{
+	return (!ft_strcmp(str, "NO") || !ft_strcmp(str, "SO")
+		|| !ft_strcmp(str, "WE") || !ft_strcmp(str, "EA"));
 }

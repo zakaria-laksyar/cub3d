@@ -1,6 +1,10 @@
 NAME = cub3d
 
-SRC = main.c parsing.c parce_the_map.c ft_strtrim.c map_utils3.c map_utils2.c map_utils.c map_utils1.c helpers.c helpers1.c get_next_line.c ft_split.c 
+SRC = main.c parsing.c \
+		utils/map_utils5.c utils/map_utils4.c utils/parce_the_map.c utils/map_utils3.c \
+		utils/map_utils2.c utils/map_utils.c utils/map_utils1.c \
+		libft_utils/ft_strtrim.c libft_utils/get_next_line.c libft_utils/ft_split.c \
+		helpers/helpers.c helpers/helpers1.c 
 OBJ = $(SRC:.c=.o)
 
 FLAGS = -Wall -Wextra -Werror -fsanitize=address -g

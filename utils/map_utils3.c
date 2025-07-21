@@ -6,23 +6,23 @@
 /*   By: zalaksya <zalaksya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/20 14:02:52 by zalaksya          #+#    #+#             */
-/*   Updated: 2025/07/20 14:07:32 by zalaksya         ###   ########.fr       */
+/*   Updated: 2025/07/21 09:07:19 by zalaksya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-int check_before_parce(char *str, int *flag)
+int	check_before_parce(char *str, int *flag)
 {
-	int	i;
+	int		i;
+	char	*key;
 
-	char *key;
-	if (!ft_strcmp(str , "\n") && !*flag)
+	if (!ft_strcmp(str, "\n") && !*flag)
 		return (1);
 	i = 0;
 	key = extract_key(str, &i);
 	if (!start_map(str) && !simple_check(key))
-		return (ft_putendl_fd("Error \n ➜ invalid map", 2), 0);
+		return (ft_putendl_fd("Error\n ➜ invalid map", 2), 0);
 	free(key);
 	key = NULL;
 	if (!*flag && start_map(str))
@@ -39,18 +39,19 @@ int	parce_elements(char *key, char *value, t_cub *cub)
 	}
 	if (is_color(key))
 	{
-		
-		if (count_word(value , ' ') != 1)
-			return (ft_putendl_fd("Error \n : invalid argument", 2), 0);
-		if (!parce_colors(key , value, cub))
+		if (count_word(value, ' ') != 1)
+			return (ft_putendl_fd("Error\n : invalid argument", 2), 0);
+		if (!parce_colors(key, value, cub))
 			return (0);
 	}
 	return (1);
 }
 
-int join_map(char *str, char **joined)
+int	join_map(char *str, char **joined)
 {
-	char *tmp = NULL;
+	char	*tmp;
+
+	tmp = NULL;
 	if (start_map(str))
 	{
 		tmp = ft_strjoin(*joined, str);
@@ -58,16 +59,16 @@ int join_map(char *str, char **joined)
 		*joined = tmp;
 		return (1);
 	}
-	return (ft_putendl_fd("Error \n ➜ invalid map", 2), 0);
+	return (ft_putendl_fd("Error\n ➜ invalid map", 2), 0);
 }
 
 int	processe_line(char *str, t_cub *cub, char **joined)
 {
-	char *key;
-	char *value;
-	int	i;
-	static int flag;
-	int  res;
+	char		*key;
+	char		*value;
+	int			i;
+	static int	flag;
+	int			res;
 
 	i = 0;
 	res = check_before_parce(str, &flag);
@@ -75,7 +76,7 @@ int	processe_line(char *str, t_cub *cub, char **joined)
 		return (res);
 	if (!flag)
 	{
-		str = ft_strtrim(str  , " 	\n");
+		str = ft_strtrim(str, " 	\n");
 		key = extract_key(str, &i);
 		simple_check(key);
 		value = extract_value(str, &i);
@@ -88,8 +89,8 @@ int	processe_line(char *str, t_cub *cub, char **joined)
 	return (1);
 }
 
-int check_elements_number(t_cub *cub)
+int	check_elements_number(t_cub *cub)
 {
 	return (cub->check->c && cub->check->f && cub->check->no
-		&& cub->check->so && cub->check->ea && cub->check->we);	
+		&& cub->check->so && cub->check->ea && cub->check->we);
 }

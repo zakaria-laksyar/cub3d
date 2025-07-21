@@ -7,6 +7,8 @@
 		"stdio.h": "c",
 		"limits.h": "c",
 		"algorithm": "c",
-		"sstream": "c"
+		"sstream": "c",
+		"fcntl.h": "c",
+		"__node_handle": "c"
 	}
 }

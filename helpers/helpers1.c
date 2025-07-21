@@ -6,7 +6,7 @@
 /*   By: zalaksya <zalaksya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/13 09:44:21 by zalaksya          #+#    #+#             */
-/*   Updated: 2025/07/13 11:21:28 by zalaksya         ###   ########.fr       */
+/*   Updated: 2025/07/20 14:33:26 by zalaksya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,7 +54,7 @@ void	ft_putendl_fd(char *s, int fd)
 	write(fd, "\n", 1);
 }
 
-int ft_check(char *str, char c)
+int	ft_check(char *str, char c)
 {
 	int	i;
 
