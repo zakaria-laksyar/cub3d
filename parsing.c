@@ -6,11 +6,29 @@
 /*   By: zalaksya <zalaksya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/13 09:45:31 by zalaksya          #+#    #+#             */
-/*   Updated: 2025/07/21 17:01:13 by zalaksya         ###   ########.fr       */
+/*   Updated: 2025/08/20 14:25:42 by zalaksya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
+
+void	find_width_height(t_map *map)
+{
+	int	i;
+	int	j;
+
+	i = 0;
+	while (map->map[i])
+	{
+		j = 0;
+		while (map->map[i][j])
+			j++;
+		if (map->width < j)
+			map->width = j;
+		i++;
+	}
+	map->height = i;
+}
 
 int	read_and_parce(int fd, t_cub *cub)
 {
@@ -36,6 +54,7 @@ int	read_and_parce(int fd, t_cub *cub)
 		return (free(joined), ft_putendl_fd("Error\n ➜ invalid elements number", 2), 0);
 	if (!parce_map(joined, cub))
 		return (0);
+	find_width_height(cub->map);
 	return (1);
 }
 

@@ -6,7 +6,7 @@
 /*   By: zalaksya <zalaksya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 16:32:43 by zalaksya          #+#    #+#             */
-/*   Updated: 2025/07/21 17:06:01 by zalaksya         ###   ########.fr       */
+/*   Updated: 2025/08/20 14:59:21 by zalaksya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,7 @@
 # include "stdlib.h"
 # include "fcntl.h"
 # include "limits.h"
+#include "MLX42/include/MLX42/MLX42.h"
 
 typedef struct s_check
 {
@@ -32,8 +33,8 @@ typedef struct s_check
 
 typedef struct s_map
 {
-	int				p_x;
-	int				p_y;
+	int				player_x;
+	int				player_y;
 	unsigned int	c_color;
 	unsigned int	f_color;
 	char			*p_ea;
@@ -41,6 +42,8 @@ typedef struct s_map
 	char			*p_we;
 	char			*p_no;
 	char			**map;
+	int				width;
+	int				height;
 }	t_map;
 
 typedef struct s_cub
@@ -77,7 +80,7 @@ char	*extract_key(char *str, int *i);
 int		parsing(char *file, t_cub *cub);
 char	**ft_free(char **ft_split_res);
 void	ft_putendl_fd(char *s, int fd);
-int		parce_map_content(char **mp);
+int     parce_map_content(t_map *mp);
 int		ft_check(char *str, char c);
 int		check_file_name(char *file);
 char	*ft_strdup(const char *s1);
@@ -85,6 +88,7 @@ size_t	ft_strlen(const char *s);
 long	ft_atoi(const char *str);
 int		is_direction(char *str);
 int		simple_check(char *str);
+int		raycasting(t_cub *cub);
 char	*get_next_line(int fd);
 int		check_content(char *s);
 int		count_players(char c);
@@ -93,6 +97,7 @@ int		validate_map(char c);
 int		start_map(char *str);
 int		is_color(char *str);
 int		ft_open(char *str);
+int		init(t_cub *cub);
 int		is_char(char c);
 
 #endif

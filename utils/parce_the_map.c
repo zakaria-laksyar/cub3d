@@ -6,7 +6,7 @@
 /*   By: zalaksya <zalaksya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/14 15:59:30 by zalaksya          #+#    #+#             */
-/*   Updated: 2025/07/21 16:43:19 by zalaksya         ###   ########.fr       */
+/*   Updated: 2025/08/20 14:23:50 by zalaksya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -108,13 +108,12 @@ int	parce_map(char *joined, t_cub *cub)
 	{
 		if ((joined[i] == '\n' && joined[i + 1] == '\n')
 			|| !count_players(joined[i]))
-			return (ft_putendl_fd("Error\n ➜ invalid map", 2), 0);
+			return (free(joined), ft_putendl_fd("Error\n ➜ invalid map", 2), 0);
 		i++;
 	}
 	cub->map->map = ft_split(joined, '\n');
 	free(joined);
-	if (!parce_map_content(cub->map->map))
+	if (!parce_map_content(cub->map))
 		return (ft_free(cub->map->map), 0);
-	ft_free(cub->map->map);
 	return (1);
 }

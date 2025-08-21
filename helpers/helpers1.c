@@ -6,11 +6,38 @@
 /*   By: zalaksya <zalaksya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/13 09:44:21 by zalaksya          #+#    #+#             */
-/*   Updated: 2025/07/20 14:33:26 by zalaksya         ###   ########.fr       */
+/*   Updated: 2025/08/20 13:54:21 by zalaksya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
+
+int	init(t_cub *cub)
+{
+	cub->check = malloc(sizeof(t_check));
+	if (!cub->check)
+		return (0);
+	cub->map = malloc(sizeof(t_map));
+	if (!cub->map)
+		return (0);
+	cub->check->total = 0;
+	cub->map->map = NULL;
+	cub->map->p_ea = NULL;
+	cub->map->p_we = NULL;
+	cub->map->p_so = NULL;
+	cub->map->p_no = NULL;
+	cub->map->c_color = 0;
+	cub->map->f_color = 0;
+	cub->map->width = 0;
+	cub->map->height = 0;
+	cub->check->we = 0;
+	cub->check->ea = 0;
+	cub->check->so = 0;
+	cub->check->no = 0;
+	cub->check->f = 0;
+	cub->check->c = 0;
+	return (1);
+}
 
 long	ft_atoi(const char *str)
 {

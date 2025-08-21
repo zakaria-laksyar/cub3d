@@ -6,7 +6,7 @@
 /*   By: zalaksya <zalaksya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/20 14:02:52 by zalaksya          #+#    #+#             */
-/*   Updated: 2025/07/21 16:40:02 by zalaksya         ###   ########.fr       */
+/*   Updated: 2025/07/21 17:48:41 by zalaksya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ int	check_before_parce(char *str, int *flag)
 	i = 0;
 	key = extract_key(str, &i);
 	if (!start_map(str) && !simple_check(key))
-		return (ft_putendl_fd("Error\n ➜ invalid map", 2), 0);
+		return (free(key), ft_putendl_fd("Error\n ➜ invalid map", 2), 0);
 	free(key);
 	key = NULL;
 	if (!*flag && start_map(str))
@@ -35,15 +35,15 @@ int	parce_elements(char *key, char *value, t_cub *cub)
 	if (is_direction(key))
 	{
 		if (!parce_direction(key, value, cub))
-			return (0);
+			return (free(key), free(value), 0);
 	}
 	if (is_color(key))
 	{
-		if (count_word(value, ' ') != 1)
-			return (ft_putendl_fd("Error\n : invalid argument", 2), 0);
 		if (!parce_colors(key, value, cub))
-			return (0);
+			return (free(key), free(value), 0);
 	}
+	free(key);
+	free(value);
 	return (1);
 }
 
@@ -62,7 +62,7 @@ int	join_map(char *str, char **joined)
 	return (ft_putendl_fd("Error\n ➜ invalid map", 2), 0);
 }
 
-int	 processe_line(char *str, t_cub *cub, char **joined)
+int	processe_line(char *str, t_cub *cub, char **joined)
 {
 	char		*key;
 	char		*value;
@@ -76,18 +76,17 @@ int	 processe_line(char *str, t_cub *cub, char **joined)
 		return (res);
 	if (!flag)
 	{
-		key = str;
 		str = ft_strtrim(str, " 	\n");
-		free(key);
 		key = extract_key(str, &i);
 		simple_check(key);
 		value = extract_value(str, &i);
+		free(str);
 		if (!parce_elements(key, value, cub))
-			return (0);
+			return (free(str), 0);
 	}
 	if (flag)
 		if (!join_map(str, joined))
-			return (0);
+			return (free(str), 0);
 	return (1);
 }
 
