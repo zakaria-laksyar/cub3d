@@ -6,7 +6,7 @@
 /*   By: zalaksya <zalaksya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/20 09:24:01 by zalaksya          #+#    #+#             */
-/*   Updated: 2025/08/21 12:09:19 by zalaksya         ###   ########.fr       */
+/*   Updated: 2025/08/22 15:00:13 by zalaksya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,10 @@ int rgb(int r, int g, int b, int a)
 {
 	return(r << 24 | g << 16 | b << 8 | a);
 }
-
+int check_player(char c)
+{
+	return (c == 'N' || c == 'S' || c == 'E' || c == 'W');
+}
 void draw_scware(int i, int j, char c, mlx_image_t* img)
 {
 	int x;
@@ -34,7 +37,7 @@ void draw_scware(int i, int j, char c, mlx_image_t* img)
 		{
 			if (c == '1')
 				mlx_put_pixel(img, y, x, rgb(234, 239, 44, 255));
-			if (c == '0')
+			else
 				mlx_put_pixel(img, y, x, rgb(42, 97, 161, 255));
 			y++;
 		}
@@ -43,10 +46,7 @@ void draw_scware(int i, int j, char c, mlx_image_t* img)
 }
 
 // ft_hook()
-int check_player(char c)
-{
-	return (c == 'N' || c == 'S' || c == 'E' || c == 'W');
-}
+
 void	draw_player(char **map,  mlx_image_t* img)
 {
 	int	i;
@@ -93,23 +93,59 @@ void	draw_2d_map(t_map *map)
 	// draw_player(map->map, img);
 	i = 0;
 	j = 0;
+	// while (map->map[i])
+	// {
+	// 	j = 0;
+	// 	while (map->map[i][j])
+	// 	{
+	// 		if (check_player(map->map[i][j]))
+	// 		{
+	// 			int x = i * 32;
+	// 			int xf = x + 32 ;
+	// 			while (x < xf)
+	// 			{
+	// 				int y = j * 32;
+	// 				int yf = y + 32 ;
+	// 				while (y < yf)
+	// 				{
+	// 					// printf("x : %d\n", x);
+	// 					// printf("y : %d\n", y);
+	// 					if (x == y) 
+	// 					{
+	// 						puts("hh");
+	// 						mlx_put_pixel(img, y, x, rgb(0, 255, 0, 255));
+	// 					}
+	// 					else
+	// 						mlx_put_pixel(img, y, x, rgb(255, 0, 0, 255));
+	// 					y++;
+	// 				}
+	// 				x++;
+	// 			}
+	// 		}
+	// 		j++;
+	// 	}
+	// 	i++;
+	// }
 	while (map->map[i])
 	{
+		j = 0;
 		while (map->map[i][j])
 		{
-			int x = i * 32 + 10;
-			int xf = x + 32;
-			while (x < xf)
+			if (check_player(map->map[i][j]))
 			{
-				int y = i * 32 + 10;
-				int yf = y + 32 ;
-				while (y < yf)
+				int x = i * 32;
+				int xf = x + 32 - 16 ;
+				while (x  < xf)
 				{
-					if (check_player(map->map[i][j]))
-						mlx_put_pixel(img, y, x, rgb(0, 0, 255, 255));
-					y++;
+					int y = j * 32;
+					int yf = y + 32 - 16;
+					while (y < yf)
+					{
+						mlx_put_pixel(img, y, x, rgb(255, 0, 0, 255));
+						y++;
+					}
+					x++;
 				}
-				x++;
 			}
 			j++;
 		}
