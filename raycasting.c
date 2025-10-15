@@ -93,39 +93,6 @@ void	draw_2d_map(t_map *map)
 	// draw_player(map->map, img);
 	i = 0;
 	j = 0;
-	// while (map->map[i])
-	// {
-	// 	j = 0;
-	// 	while (map->map[i][j])
-	// 	{
-	// 		if (check_player(map->map[i][j]))
-	// 		{
-	// 			int x = i * 32;
-	// 			int xf = x + 32 ;
-	// 			while (x < xf)
-	// 			{
-	// 				int y = j * 32;
-	// 				int yf = y + 32 ;
-	// 				while (y < yf)
-	// 				{
-	// 					// printf("x : %d\n", x);
-	// 					// printf("y : %d\n", y);
-	// 					if (x == y) 
-	// 					{
-	// 						puts("hh");
-	// 						mlx_put_pixel(img, y, x, rgb(0, 255, 0, 255));
-	// 					}
-	// 					else
-	// 						mlx_put_pixel(img, y, x, rgb(255, 0, 0, 255));
-	// 					y++;
-	// 				}
-	// 				x++;
-	// 			}
-	// 		}
-	// 		j++;
-	// 	}
-	// 	i++;
-	// }
 	while (map->map[i])
 	{
 		j = 0;
