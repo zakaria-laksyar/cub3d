@@ -18,8 +18,8 @@
 # include "stdlib.h"
 # include "fcntl.h"
 # include "limits.h"
-#include "MLX42/include/MLX42/MLX42.h"
-
+//#include "MLX42/include/MLX42/MLX42.h"
+#include "mlx42/include/MLX42/MLX42.h"
 typedef struct s_check
 {
 	int		total;

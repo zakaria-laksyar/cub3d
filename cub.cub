@@ -2,6 +2,7 @@ NO  ./Textures/amine.png
 SO ./Textures/easiit.png
 WE ./Textures/west.png
 EA ./Textures/east.png
+
 F 220,100,0
 
 C 225,30,200

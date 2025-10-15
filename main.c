@@ -18,12 +18,12 @@ void free_cub(t_cub *cub)
 	free(cub->map);
 	free(cub);
 }
-void f(){system("leaks cub");}
+
+
 int	main(int ac, char **av)
 {
 	t_cub	*cub;
 
-	// atexit(f);
 	if (ac != 2)
 		return (ft_putendl_fd("Error\n ➜ invalid arguments number", 2), 1);
 	cub = malloc(sizeof(t_cub));
@@ -31,16 +31,16 @@ int	main(int ac, char **av)
 		return (1);
 	if (!parsing(av[1], cub))
 		return (free_cub(cub), 1);
-	// int i;
+	
+	
+	
+		// int i;
 	// i = 0;
 	// while (cub->map->map[i])
 	// {
 	// 	printf("cub->map->map[%d] : %s\n", i, cub->map->map[i]);
 	// 	i++;
 	// }
-
-
-	
 	// printf("cub->map->c_color : %u\n" , cub->map->c_color);
 	// printf("cub->map->f_color : %u\n" , cub->map->f_color);
 	// printf("cub->map->p_ea : %s\n" , cub->map->p_ea);
