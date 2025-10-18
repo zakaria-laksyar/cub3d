@@ -16,6 +16,7 @@
 # include "stdio.h"
 # include "unistd.h"
 # include "stdlib.h"
+#include "math.h"
 # include "fcntl.h"
 # include "limits.h"
 //#include "MLX42/include/MLX42/MLX42.h"
@@ -31,10 +32,18 @@ typedef struct s_check
 	int		c;
 }	t_check;
 
+typedef struct palyer
+{
+	double	x;
+	double	y;
+	double d_x;
+	double d_y;
+	double  fov;
+} t_player;
+
 typedef struct s_map
 {
-	int				player_x;
-	int				player_y;
+
 	unsigned int	c_color;
 	unsigned int	f_color;
 	char			*p_ea;
@@ -44,12 +53,14 @@ typedef struct s_map
 	char			**map;
 	int				width;
 	int				height;
+	t_player		*palyer;
 }	t_map;
 
 typedef struct s_cub
 {
 	t_check	*check;
 	t_map	*map;
+	mlx_image_t* img;
 }	t_cub;
 
 # define BUFFER_SIZE 100

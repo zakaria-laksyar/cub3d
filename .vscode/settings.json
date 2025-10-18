@@ -1,9 +1,9 @@
 {
-	"files.associations": {
-		"cub3d.h": "c",
-		"unistd.h": "c",
-		"stdio.h": "c",
-		"fcntl.h": "c",
-		"mlx42.h": "c"
-	}
+    "files.associations": {
+        "cub3d.h": "c",
+        "bit": "c",
+        "functional": "c",
+        "random": "c",
+        "limits": "c"
+    }
 }

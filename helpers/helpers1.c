@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "cub3d.h"
+#include "../cub3d.h"
 
 int	init(t_cub *cub)
 {
@@ -19,6 +19,9 @@ int	init(t_cub *cub)
 		return (0);
 	cub->map = malloc(sizeof(t_map));
 	if (!cub->map)
+		return (0);
+	cub->map->palyer = malloc(sizeof(t_player));
+	if (!cub->map->palyer)
 		return (0);
 	cub->check->total = 0;
 	cub->map->map = NULL;
