@@ -8,9 +8,11 @@ SRC = main.c parsing.c raycasting.c \
 OBJ = $(SRC:.c=.o)
 
 
-#  gcc your_program.c -I/home/zalaksya/.local/include -L/home/zalaksya/.local/lib -lmlx42 -lglfw -ldl -lm -lGL -pthread -o your_program
+#  gcc your_program.c 
+# -I/home/zalaksya/.local/include -L/home/zalaksya/.local/lib -lmlx42 -lglfw -ldl -lm -lGL -pthread -o your_program
 
-MLX = -I/home/zalaksya/.local/include -L/home/zalaksya/.local/lib -lmlx42 -lglfw -ldl -lm 
+MLX = -I/home/zalaksya/.local/include -L/home/zalaksya/.local/lib -lmlx42 -lglfw -ldl -lm -lGL -pthread 
+
 #   -framework Cocoa -framework OpenGL -framework IOKit MLX42/build/libmlx42.a -Iinclude -lglfw -L"/mnt/homes/zalaksya/.brew/opt/glfw/lib/"
 
 FLAGS = -Wall -Wextra -Werror -g -fsanitize=address
