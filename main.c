@@ -6,7 +6,7 @@
 /*   By: zalaksya <zalaksya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 14:24:19 by zalaksya          #+#    #+#             */
-/*   Updated: 2025/08/22 14:53:52 by zalaksya         ###   ########.fr       */
+/*   Updated: 2025/10/20 18:29:30 by zalaksya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,14 @@
 void free_cub(t_cub *cub)
 {
 	free(cub->check);
+	free(cub->map->p_we);
+	free(cub->map->p_ea);
+	free(cub->map->p_so);
+	free(cub->map->p_no);
 	free(cub->map);
+	free(cub->mlx->img);
+	free(cub->mlx);
+	free(cub->player);
 	free(cub);
 }
 
@@ -27,7 +34,7 @@ int	main(int ac, char **av)
 	if (ac != 2)
 		return (ft_putendl_fd("Error\n ➜ invalid arguments number", 2), 1);
 	cub = malloc(sizeof(t_cub));
-	if (!init(cub))
+	if (!cub || !init(cub))
 		return (1);
 	if (!parsing(av[1], cub))
 		return (free_cub(cub), 1);
@@ -51,6 +58,9 @@ int	main(int ac, char **av)
 	// printf("cub->map->player_y : %d\n" , cub->map->player_y);
 	// printf("cub->map->width : %d\n" , cub->map->width);
 	// printf("cub->map->height : %d\n" , cub->map->height);
+	
+
+	
 	if (raycasting(cub))
 		return (free_cub(cub), 1);
 	free_cub(cub);

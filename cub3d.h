@@ -6,7 +6,7 @@
 /*   By: zalaksya <zalaksya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 16:32:43 by zalaksya          #+#    #+#             */
-/*   Updated: 2025/10/20 10:26:10 by zalaksya         ###   ########.fr       */
+/*   Updated: 2025/10/20 17:58:06 by zalaksya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,19 @@
 # include "limits.h"
 //#include "MLX42/include/MLX42/MLX42.h"
 #include "minilibx-linux/mlx.h"
+
+# define W_KEY 119
+# define S_KEY 115
+# define A_KEY 97
+# define D_KEY 100
+# define ESC_KEY 65307
+# define UP_ARROW 65362
+# define DOWN_ARROW 65364
+# define LEFT_ARROW 65361
+# define RIGHT_ARROW 65363
+# define SPACE 32
+
+
 typedef struct s_check
 {
 	int		total;
@@ -32,10 +45,10 @@ typedef struct s_check
 	int		c;
 }	t_check;
 
-typedef struct palyer
+typedef struct player
 {
-	double	x;
-	double	y;
+	int	x;
+	int	y;
 	double d_x;
 	double d_y;
 	double  fov;
@@ -53,20 +66,28 @@ typedef struct s_map
 	char			**map;
 	int				width;
 	int				height;
-	t_player		*palyer;
 }	t_map;
+
+typedef struct	s_img {
+	void	*img;
+	char	*addr;
+	int		bits_per_pixel;
+	int		line_length;
+	int		endian;
+}				t_img;
 
 typedef struct mlx
 {
 	void *mlx;
 	void *win;
+	t_img *img;
 }	t_mlx; 
 typedef struct s_cub
 {
+	t_player		*player;
 	t_check	*check;
 	t_map	*map;
 	t_mlx	*mlx;
-	// mlx_image_t* img;
 }	t_cub;
 
 # define BUFFER_SIZE 100
@@ -97,7 +118,7 @@ char	*extract_key(char *str, int *i);
 int		parsing(char *file, t_cub *cub);
 char	**ft_free(char **ft_split_res);
 void	ft_putendl_fd(char *s, int fd);
-int     parce_map_content(t_map *mp);
+int		parce_map_content(t_cub *cub);
 int		ft_check(char *str, char c);
 int		check_file_name(char *file);
 char	*ft_strdup(const char *s1);
@@ -114,7 +135,12 @@ int		validate_map(char c);
 int		start_map(char *str);
 int		is_color(char *str);
 int		ft_open(char *str);
+double	get_angele(char c);
 int		init(t_cub *cub);
+void	free_cub(t_cub *cub);
 int		is_char(char c);
+
+
+int	draw_2d_map(t_cub *cub);
 
 #endif

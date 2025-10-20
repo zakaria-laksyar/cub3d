@@ -6,29 +6,40 @@
 /*   By: zalaksya <zalaksya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/13 09:45:31 by zalaksya          #+#    #+#             */
-/*   Updated: 2025/10/19 18:21:01 by zalaksya         ###   ########.fr       */
+/*   Updated: 2025/10/20 18:30:15 by zalaksya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-
-void	find_width_height(t_map *map)
+void fill_player(t_player *player, char c, int x , int y)
+{
+    player->x = x;
+    player->y = y;
+    player->d_x =  cos(get_angele(c));
+    player->d_y = sin(get_angele(c));
+    player->fov = M_PI / 3;
+}
+void	find_width_height(t_cub *cub)
 {
 	int	i;
 	int	j;
 
 	i = 0;
-	while (map->map[i])
+	while (cub->map->map[i])
 	{
 		j = 0;
-		while (map->map[i][j])
+		while (cub->map->map[i][j])
+		{
+			if (cub->map->map[i][j] != '0' && cub->map->map[i][j] != '1')
+				fill_player(cub->player, cub->map->map[i][j], j, i);
 			j++;
-		if (map->width < j)
-			map->width = j;
+		}
+		if (cub->map->width < j)
+			cub->map->width = j;
 		i++;
 	}
-	map->height = i;
+	cub->map->height = i;
 }
 
 int	read_and_parce(int fd, t_cub *cub)
@@ -55,7 +66,7 @@ int	read_and_parce(int fd, t_cub *cub)
 		return (free(joined), ft_putendl_fd("Error\n ➜ invalid elements number", 2), 0);
 	if (!parce_map(joined, cub))
 		return (0);
-	find_width_height(cub->map);
+	find_width_height(cub);
 	return (1);
 }
 

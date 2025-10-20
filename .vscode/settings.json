@@ -4,6 +4,7 @@
         "bit": "c",
         "functional": "c",
         "random": "c",
-        "limits": "c"
+        "limits": "c",
+        "stddef.h": "c"
     }
 }

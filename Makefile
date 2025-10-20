@@ -5,13 +5,12 @@ SRC = main.c parsing.c raycasting.c \
 		utils/map_utils2.c utils/map_utils.c utils/map_utils1.c \
 		libft_utils/ft_strtrim.c libft_utils/get_next_line.c libft_utils/ft_split.c \
 		helpers/helpers.c helpers/helpers1.c \
- 		git push
 
 
 
 OBJ = $(SRC:.c=.o)
 
-CFLAGS = -Wall -Wextra -Werror -I$(MLX) 
+CFLAGS = -Wall -Wextra -Werror -I$(MLX)  -g# -fsanitize=address 
 CC = cc 
 
 MLX = ./minilibx-linux

@@ -6,7 +6,7 @@
 /*   By: zalaksya <zalaksya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/14 15:59:30 by zalaksya          #+#    #+#             */
-/*   Updated: 2025/08/20 14:23:50 by zalaksya         ###   ########.fr       */
+/*   Updated: 2025/10/20 14:43:05 by zalaksya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -113,7 +113,7 @@ int	parce_map(char *joined, t_cub *cub)
 	}
 	cub->map->map = ft_split(joined, '\n');
 	free(joined);
-	if (!parce_map_content(cub->map))
+	if (!parce_map_content(cub))
 		return (ft_free(cub->map->map), 0);
 	return (1);
 }

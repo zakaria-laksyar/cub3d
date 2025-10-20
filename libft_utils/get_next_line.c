@@ -6,7 +6,7 @@
 /*   By: zalaksya <zalaksya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 16:55:01 by zalaksya          #+#    #+#             */
-/*   Updated: 2025/07/12 17:56:17 by zalaksya         ###   ########.fr       */
+/*   Updated: 2025/10/20 15:25:34 by zalaksya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,7 +86,9 @@ char	*get_next_line(int fd)
 {
 	char		*line;
 	static char	*save;
-
+	
+	if (fd == -2)
+		return  (free(save), save = NULL , NULL);
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
 	save = ft_read_and_join(fd, &save);
