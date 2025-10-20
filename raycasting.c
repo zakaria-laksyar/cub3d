@@ -6,7 +6,7 @@
 /*   By: zalaksya <zalaksya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/20 09:24:01 by zalaksya          #+#    #+#             */
-/*   Updated: 2025/10/20 18:31:14 by zalaksya         ###   ########.fr       */
+/*   Updated: 2025/10/20 18:38:59 by zalaksya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,7 +78,6 @@ int draw_2d_map(t_cub *cub)
 {
     int i = 0;
     int j;
-
     int img_width = cub->map->width * 32;
     int img_height = cub->map->height * 32;
     cub->mlx->img->img = mlx_new_image(cub->mlx->mlx, img_width, img_height);
@@ -162,6 +161,7 @@ int raycasting(t_cub *cub)
 	cub->mlx->win = mlx_new_window(cub->mlx->mlx, cub->map->width * 32 ,cub->map->height * 32, "cub3d");
 	mlx_loop_hook(cub->mlx->mlx, draw_2d_map, cub);
     mlx_hook(cub->mlx->win, 2, 1L<<0, key , cub);
+    mlx_clear_window(cub->mlx->mlx, cub->mlx->win);
 	mlx_loop(cub->mlx->mlx);
 	return (0);
 }
