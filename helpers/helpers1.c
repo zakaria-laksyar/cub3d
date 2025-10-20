@@ -6,7 +6,7 @@
 /*   By: zalaksya <zalaksya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/13 09:44:21 by zalaksya          #+#    #+#             */
-/*   Updated: 2025/08/20 13:54:21 by zalaksya         ###   ########.fr       */
+/*   Updated: 2025/10/20 10:52:11 by zalaksya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,9 @@ int	init(t_cub *cub)
 		return (0);
 	cub->map->palyer = malloc(sizeof(t_player));
 	if (!cub->map->palyer)
+		return (0);
+	cub->mlx = malloc(sizeof(t_mlx));
+	if (!cub->mlx)
 		return (0);
 	cub->check->total = 0;
 	cub->map->map = NULL;

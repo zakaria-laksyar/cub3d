@@ -6,7 +6,7 @@
 /*   By: zalaksya <zalaksya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 16:32:43 by zalaksya          #+#    #+#             */
-/*   Updated: 2025/08/20 14:59:21 by zalaksya         ###   ########.fr       */
+/*   Updated: 2025/10/20 10:26:10 by zalaksya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@
 # include "fcntl.h"
 # include "limits.h"
 //#include "MLX42/include/MLX42/MLX42.h"
-#include "mlx42/include/MLX42/MLX42.h"
+#include "minilibx-linux/mlx.h"
 typedef struct s_check
 {
 	int		total;
@@ -56,11 +56,17 @@ typedef struct s_map
 	t_player		*palyer;
 }	t_map;
 
+typedef struct mlx
+{
+	void *mlx;
+	void *win;
+}	t_mlx; 
 typedef struct s_cub
 {
 	t_check	*check;
 	t_map	*map;
-	mlx_image_t* img;
+	t_mlx	*mlx;
+	// mlx_image_t* img;
 }	t_cub;
 
 # define BUFFER_SIZE 100
