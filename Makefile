@@ -7,22 +7,18 @@ SRC = main.c parsing.c raycasting.c \
 		helpers/helpers.c helpers/helpers1.c \
 
 
-
 OBJ = $(SRC:.c=.o)
+MLX = -I/home/zalaksya/.local/include -L/home/zalaksya/.local/lib -lmlx42 -lglfw -ldl -lm 
+CFLAGS = -Wall -Wextra -Werror -g  
 
-CFLAGS = -Wall -Wextra -Werror -I$(MLX)  -g# -fsanitize=address 
-CC = cc 
-
-MLX = ./minilibx-linux
-LIB = -L$(MLX) -lmlx -lX11 -lXext -lm
 
 all: $(NAME)
 
 $(NAME): $(OBJ)
-	$(CC) $(CFLAGS) $(OBJ) $(LIB) -o $(NAME)
+	cc $(CFLAGS) $(OBJ)  -o $(NAME) $(MLX)
 
 %.o: %.c cub3d.h
-	$(CC) $(CFLAGS) -c $< -o $@
+	cc $(CFLAGS) -c $< -o $@
 
 clean:
 	rm -rf $(OBJ)

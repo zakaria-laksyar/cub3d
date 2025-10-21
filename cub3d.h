@@ -6,7 +6,7 @@
 /*   By: zalaksya <zalaksya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 16:32:43 by zalaksya          #+#    #+#             */
-/*   Updated: 2025/10/20 17:58:06 by zalaksya         ###   ########.fr       */
+/*   Updated: 2025/10/21 17:49:30 by zalaksya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,8 +19,8 @@
 #include "math.h"
 # include "fcntl.h"
 # include "limits.h"
-//#include "MLX42/include/MLX42/MLX42.h"
-#include "minilibx-linux/mlx.h"
+#include "MLX42/include/MLX42/MLX42.h"
+// #include "minilibx-linux/mlx.h"
 
 # define W_KEY 119
 # define S_KEY 115
@@ -29,8 +29,8 @@
 # define ESC_KEY 65307
 # define UP_ARROW 65362
 # define DOWN_ARROW 65364
-# define LEFT_ARROW 65361
-# define RIGHT_ARROW 65363
+# define LEFT 65361
+# define RIGHT 65363
 # define SPACE 32
 
 
@@ -49,6 +49,9 @@ typedef struct player
 {
 	int	x;
 	int	y;
+	double speed;
+	double rotation_angle;
+	double rotation_speed;
 	double d_x;
 	double d_y;
 	double  fov;
@@ -68,26 +71,25 @@ typedef struct s_map
 	int				height;
 }	t_map;
 
-typedef struct	s_img {
-	void	*img;
-	char	*addr;
-	int		bits_per_pixel;
-	int		line_length;
-	int		endian;
-}				t_img;
+// typedef struct	s_img {
+// 	void	*img;
+// 	char	*addr;
+// 	int		bits_per_pixel;
+// 	int		line_length;
+// 	int		endian;
+// }				t_img;
 
-typedef struct mlx
+typedef struct win
 {
-	void *mlx;
-	void *win;
-	t_img *img;
-}	t_mlx; 
+	mlx_t *mlx;
+	mlx_image_t* image;;
+}	t_win; 
 typedef struct s_cub
 {
 	t_player		*player;
 	t_check	*check;
 	t_map	*map;
-	t_mlx	*mlx;
+	t_win	*mlx;
 }	t_cub;
 
 # define BUFFER_SIZE 100
@@ -139,8 +141,6 @@ double	get_angele(char c);
 int		init(t_cub *cub);
 void	free_cub(t_cub *cub);
 int		is_char(char c);
-
-
-int	draw_2d_map(t_cub *cub);
+void	draw_2d_map(  t_cub *cub);
 
 #endif

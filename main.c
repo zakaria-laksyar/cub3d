@@ -6,7 +6,7 @@
 /*   By: zalaksya <zalaksya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 14:24:19 by zalaksya          #+#    #+#             */
-/*   Updated: 2025/10/20 18:29:30 by zalaksya         ###   ########.fr       */
+/*   Updated: 2025/10/21 16:29:28 by zalaksya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,8 +19,8 @@ void free_cub(t_cub *cub)
 	free(cub->map->p_ea);
 	free(cub->map->p_so);
 	free(cub->map->p_no);
+	ft_free(cub->map->map);
 	free(cub->map);
-	free(cub->mlx->img);
 	free(cub->mlx);
 	free(cub->player);
 	free(cub);

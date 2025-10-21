@@ -6,7 +6,7 @@
 /*   By: zalaksya <zalaksya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/13 09:45:31 by zalaksya          #+#    #+#             */
-/*   Updated: 2025/10/20 18:30:15 by zalaksya         ###   ########.fr       */
+/*   Updated: 2025/10/21 18:10:50 by zalaksya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,8 +16,11 @@ void fill_player(t_player *player, char c, int x , int y)
 {
     player->x = x;
     player->y = y;
-    player->d_x =  cos(get_angele(c));
-    player->d_y = sin(get_angele(c));
+    player->d_x =  cos(get_angele(c)) * (M_PI / 180);
+    player->d_y = sin(get_angele(c)) * (M_PI / 180);
+	player->speed = 0.1;
+	player->rotation_angle = M_PI / 2;
+	player->rotation_speed = 3 * (M_PI / 180);
     player->fov = M_PI / 3;
 }
 void	find_width_height(t_cub *cub)
