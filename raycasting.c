@@ -6,7 +6,7 @@
 /*   By: zalaksya <zalaksya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/20 09:24:01 by zalaksya          #+#    #+#             */
-/*   Updated: 2025/10/25 10:55:47 by zalaksya         ###   ########.fr       */
+/*   Updated: 2025/10/25 14:18:28 by zalaksya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -178,8 +178,8 @@ void key(void* param)
         new_y = new_y / 32;
         if (cub->map->map[(int)new_y][(int)new_x] != '1')
         {   
-            new_x = cub->player->x - cub->player->d_x * cub->player->speed;
-            new_y = cub->player->y -= cub->player->d_y * cub->player->speed;
+            cub->player->x -= cub->player->d_x * cub->player->speed;
+            cub->player->y -= cub->player->d_y * cub->player->speed;
         }
     }
     if (mlx_is_key_down(cub->mlx->mlx, MLX_KEY_A))

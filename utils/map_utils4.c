@@ -6,7 +6,7 @@
 /*   By: zalaksya <zalaksya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/20 15:34:28 by zalaksya          #+#    #+#             */
-/*   Updated: 2025/10/22 11:10:05 by zalaksya         ###   ########.fr       */
+/*   Updated: 2025/10/25 16:22:52 by zalaksya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,12 +19,12 @@ int	check_aspects(char **map, int h, int w)
 
 int	prev_line(char **mp, int h, int w)
 {
-	return (is_char(mp[h - 1][w]) || check_aspects(mp, h - 1, w));
+	return (is_char(mp[h - 1][w]));
 }
 
 int	next_line(char **mp, int h, int w)
 {
-	return (is_char(mp[h + 1][w]) || check_aspects(mp, h + 1, w));
+	return (is_char(mp[h + 1][w]));
 }
 
 double get_angele(char c)

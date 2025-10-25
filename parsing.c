@@ -6,7 +6,7 @@
 /*   By: zalaksya <zalaksya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/13 09:45:31 by zalaksya          #+#    #+#             */
-/*   Updated: 2025/10/22 09:52:39 by zalaksya         ###   ########.fr       */
+/*   Updated: 2025/10/25 16:05:25 by zalaksya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,13 +32,11 @@ void	find_width_height(t_cub *cub)
 
 int	read_and_parce(int fd, t_cub *cub)
 {
-	char	*tmp;
 	char	*line;
 	char	*joined;
 
 	joined = NULL;
 	line = NULL;
-	tmp = NULL;
 	while (1)
 	{
 		line = get_next_line(fd);
@@ -50,6 +48,7 @@ int	read_and_parce(int fd, t_cub *cub)
 		line = NULL;
 	}
 	close(fd);
+	free(line);
 	if (!check_elements_number(cub))
 		return (free(joined), ft_putendl_fd("Error\n ➜ invalid elements number", 2), 0);
 	if (!parce_map(joined, cub))
