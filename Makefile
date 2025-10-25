@@ -9,7 +9,7 @@ SRC = main.c parsing.c raycasting.c \
 
 OBJ = $(SRC:.c=.o)
 MLX = -I/home/zalaksya/.local/include -L/home/zalaksya/.local/lib -lmlx42 -lglfw -ldl -lm 
-CFLAGS = -Wall -Wextra -Werror -g  
+CFLAGS = -Wall -Wextra -Werror -g -fsanitize=address  
 
 
 all: $(NAME)

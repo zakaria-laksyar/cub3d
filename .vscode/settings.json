@@ -5,6 +5,7 @@
         "functional": "c",
         "random": "c",
         "limits": "c",
-        "stddef.h": "c"
+        "stddef.h": "c",
+        "typeinfo": "c"
     }
 }

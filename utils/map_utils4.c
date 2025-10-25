@@ -6,7 +6,7 @@
 /*   By: zalaksya <zalaksya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/20 15:34:28 by zalaksya          #+#    #+#             */
-/*   Updated: 2025/10/20 16:17:08 by zalaksya         ###   ########.fr       */
+/*   Updated: 2025/10/22 11:10:05 by zalaksya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,9 +29,9 @@ int	next_line(char **mp, int h, int w)
 
 double get_angele(char c)
 {
-	if (c == 'S')
-		return (M_PI_2);
 	if (c == 'N')
+		return (M_PI_2);
+	if (c == 'S')
 		return (3 * M_PI_2);
 	else if (c == 'E')
 		return (0);

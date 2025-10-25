@@ -6,7 +6,7 @@
 /*   By: zalaksya <zalaksya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 16:32:43 by zalaksya          #+#    #+#             */
-/*   Updated: 2025/10/21 17:49:30 by zalaksya         ###   ########.fr       */
+/*   Updated: 2025/10/23 11:55:14 by zalaksya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,13 +47,14 @@ typedef struct s_check
 
 typedef struct player
 {
-	int	x;
-	int	y;
+	double	x;
+	double	y;
 	double speed;
 	double rotation_angle;
 	double rotation_speed;
 	double d_x;
 	double d_y;
+	double angle;;
 	double  fov;
 } t_player;
 

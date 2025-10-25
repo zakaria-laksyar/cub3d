@@ -6,23 +6,12 @@
 /*   By: zalaksya <zalaksya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/13 09:45:31 by zalaksya          #+#    #+#             */
-/*   Updated: 2025/10/21 18:10:50 by zalaksya         ###   ########.fr       */
+/*   Updated: 2025/10/22 09:52:39 by zalaksya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-void fill_player(t_player *player, char c, int x , int y)
-{
-    player->x = x;
-    player->y = y;
-    player->d_x =  cos(get_angele(c)) * (M_PI / 180);
-    player->d_y = sin(get_angele(c)) * (M_PI / 180);
-	player->speed = 0.1;
-	player->rotation_angle = M_PI / 2;
-	player->rotation_speed = 3 * (M_PI / 180);
-    player->fov = M_PI / 3;
-}
 void	find_width_height(t_cub *cub)
 {
 	int	i;
@@ -33,11 +22,7 @@ void	find_width_height(t_cub *cub)
 	{
 		j = 0;
 		while (cub->map->map[i][j])
-		{
-			if (cub->map->map[i][j] != '0' && cub->map->map[i][j] != '1')
-				fill_player(cub->player, cub->map->map[i][j], j, i);
 			j++;
-		}
 		if (cub->map->width < j)
 			cub->map->width = j;
 		i++;
