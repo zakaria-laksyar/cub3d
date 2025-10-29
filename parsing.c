@@ -6,7 +6,7 @@
 /*   By: zalaksya <zalaksya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/13 09:45:31 by zalaksya          #+#    #+#             */
-/*   Updated: 2025/10/25 16:05:25 by zalaksya         ###   ########.fr       */
+/*   Updated: 2025/10/26 17:29:02 by zalaksya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,14 @@ void	find_width_height(t_cub *cub)
 	{
 		j = 0;
 		while (cub->map->map[i][j])
+		{
+			if (cub->map->map[i][j] != '1' && cub->map->map[i][j] != '0')
+			{
+				cub->player->x = j;
+				cub->player->y = i;				
+			}
 			j++;
+		}
 		if (cub->map->width < j)
 			cub->map->width = j;
 		i++;
@@ -43,12 +50,12 @@ int	read_and_parce(int fd, t_cub *cub)
 		if (!line)
 			break ;
 		if (!processe_line(line, cub, &joined))
-			return (close(fd), free(joined), free(line), 0);
+			return (get_next_line(-2), close(fd), free(joined),  0);
 		free(line);
 		line = NULL;
 	}
+	get_next_line(-2);
 	close(fd);
-	free(line);
 	if (!check_elements_number(cub))
 		return (free(joined), ft_putendl_fd("Error\n ➜ invalid elements number", 2), 0);
 	if (!parce_map(joined, cub))

@@ -6,7 +6,7 @@
 /*   By: zalaksya <zalaksya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 17:02:58 by zalaksya          #+#    #+#             */
-/*   Updated: 2025/07/12 17:56:37 by zalaksya         ###   ########.fr       */
+/*   Updated: 2025/10/26 09:28:10 by zalaksya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,8 @@ char	**ft_free(char **ft_split_res)
 	int	i;
 
 	i = 0;
+	if (!ft_split_res)
+		return (NULL);
 	while (ft_split_res[i])
 	{
 		free(ft_split_res[i]);

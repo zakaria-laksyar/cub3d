@@ -1,14 +1,14 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   get_next_line.c                                    :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: zalaksya <zalaksya@student.42.fr>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/12 16:55:01 by zalaksya          #+#    #+#             */
-/*   Updated: 2025/10/20 15:25:34 by zalaksya         ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
+// /* ************************************************************************** */
+// /*                                                                            */
+// /*                                                        :::      ::::::::   */
+// /*   get_next_line.c                                    :+:      :+:    :+:   */
+// /*                                                    +:+ +:+         +:+     */
+// /*   By: zalaksya <zalaksya@student.42.fr>          +#+  +:+       +#+        */
+// /*                                                +#+#+#+#+#+   +#+           */
+// /*   Created: 2025/07/12 16:55:01 by zalaksya          #+#    #+#             */
+// /*   Updated: 2025/10/26 14:35:02 by zalaksya         ###   ########.fr       */
+// /*                                                                            */
+// /* ************************************************************************** */
 
 #include "../cub3d.h"
 
@@ -30,71 +30,96 @@ char	*ft_strchr(const char *s, int c)
 	return (NULL);
 }
 
-char	*ft_stor_pointer(char *save)
+void	*free_ptrs(void **rest, void **buffer, void **line)
 {
-	char	*rest;
-	char	*n_p;
-
-	if (!save)
-		return (NULL);
-	n_p = ft_strchr(save, '\n');
-	if (!n_p)
-		return (free(save), NULL);
-	rest = ft_strdup(n_p + 1);
-	free(save);
-	return (rest);
+	if (rest && *rest)
+	{
+		free(*rest);
+		*rest = NULL;
+	}
+	if (buffer && *buffer)
+	{
+		free(*buffer);
+		*buffer = NULL;
+	}
+	if (line && *line)
+	{
+		free(*line);
+		*line = NULL;
+	}
+	return (NULL);
 }
 
-char	*ft_return_line(char **save)
+char	*check_rest_or_read(int fd, char **s_rest)
+{
+	char	*buffer;
+	char	*tmp;
+	ssize_t	bytes;
+
+	buffer = malloc(sizeof(char) * ((size_t)BUFFER_SIZE + 1));
+	if (!buffer)
+		return (free_ptrs((void **)s_rest, NULL, NULL));
+	while (!ft_strchr(*s_rest, '\n'))
+	{
+		bytes = read(fd, buffer, BUFFER_SIZE);
+		if (bytes == -1)
+			return (free_ptrs(NULL, (void **)&buffer, NULL));
+		if (bytes == 0)
+			break ;
+		buffer[bytes] = '\0';
+		tmp = ft_strjoin(*s_rest, buffer);
+		if (!tmp)
+			return (free_ptrs((void **)s_rest, (void **)&buffer, NULL));
+		free(*s_rest);
+		*s_rest = tmp;
+	}
+	free(buffer);
+	if (bytes < 0)
+		return (free_ptrs((void **)&s_rest, NULL, NULL));
+	return (*s_rest);
+}
+
+char	*ft_get_line(char **s_rest)
 {
 	char	*line;
-	char	*n_p;
+	char	*nlpos;
+	char	*tmp;
 
-	if (*save == NULL || **save == '\0')
+	nlpos = ft_strchr(*s_rest, '\n');
+	if (!nlpos)
 		return (NULL);
-	n_p = ft_strchr(*save, '\n');
-	line = ft_substr(*save, 0, n_p - *save + 1);
+	line = ft_substr(*s_rest, 0, nlpos - *s_rest + 1);
 	if (!line)
-		return (free(*save), *save = NULL, NULL);
+		return (free_ptrs((void **)s_rest, NULL, NULL));
+	tmp = ft_strdup(nlpos + 1);
+	if (!tmp)
+		return (free_ptrs((void **)s_rest, NULL, (void **)&line));
+	free(*s_rest);
+	*s_rest = tmp;
 	return (line);
-}
-
-char	*ft_read_and_join(int fd, char **save)
-{
-	int		r_byte;
-	char	*stored;
-
-	r_byte = 1;
-	stored = malloc((size_t)BUFFER_SIZE + 1);
-	if (!stored)
-		return (free(*save), *save = NULL, NULL);
-	while (!ft_strchr(*save, '\n') && r_byte)
-	{
-		r_byte = read(fd, stored, BUFFER_SIZE);
-		if (r_byte < 0)
-			return (free(*save), *save = NULL, free(stored), NULL);
-		stored[r_byte] = '\0';
-		*save = ft_strjoin(*save, stored);
-		if (!*save)
-			return (free(*save), *save = NULL, free(stored), NULL);
-	}
-	free(stored);
-	return (*save);
 }
 
 char	*get_next_line(int fd)
 {
-	char		*line;
-	static char	*save;
-	
-	if (fd == -2)
-		return  (free(save), save = NULL , NULL);
+	static char	*rest;
+	char		*full_line;
+
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
-	save = ft_read_and_join(fd, &save);
-	if (!save)
-		return (free(save), save = NULL, NULL);
-	line = ft_return_line(&save);
-	save = ft_stor_pointer(save);
-	return (line);
+	if (!rest)
+		rest = ft_strdup("");
+	if (!rest)
+		return (NULL);
+	if (!check_rest_or_read(fd, &rest))
+		return (free_ptrs((void **)&rest, NULL, NULL));
+	full_line = ft_get_line(&rest);
+	if (!full_line && rest && *rest)
+	{
+		full_line = ft_strdup(rest);
+		free_ptrs((void **)&rest, NULL, NULL);
+		return (full_line);
+	}
+	if (!full_line)
+		return (free_ptrs((void **)&rest, NULL, NULL));
+	return (full_line);
 }

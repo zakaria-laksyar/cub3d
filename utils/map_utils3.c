@@ -6,7 +6,7 @@
 /*   By: zalaksya <zalaksya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/20 14:02:52 by zalaksya          #+#    #+#             */
-/*   Updated: 2025/10/25 16:09:17 by zalaksya         ###   ########.fr       */
+/*   Updated: 2025/10/26 14:33:48 by zalaksya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,7 +82,7 @@ int	processe_line(char *str, t_cub *cub, char **joined)
 		value = extract_value(str, &i);
 		free(str);
 		if (!parce_elements(key, value, cub))
-			return (free(str), 0);
+			return (0);
 	}
 	if (flag)
 		if (!join_map(str, joined))

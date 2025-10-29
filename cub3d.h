@@ -6,7 +6,7 @@
 /*   By: zalaksya <zalaksya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 16:32:43 by zalaksya          #+#    #+#             */
-/*   Updated: 2025/10/23 11:55:14 by zalaksya         ###   ########.fr       */
+/*   Updated: 2025/10/27 14:18:53 by zalaksya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,8 +50,8 @@ typedef struct player
 	double	x;
 	double	y;
 	double speed;
-	double rotation_angle;
-	double rotation_speed;
+	// double rotation_angle;
+	// double rotation_speed;
 	double d_x;
 	double d_y;
 	double angle;;
@@ -72,13 +72,6 @@ typedef struct s_map
 	int				height;
 }	t_map;
 
-// typedef struct	s_img {
-// 	void	*img;
-// 	char	*addr;
-// 	int		bits_per_pixel;
-// 	int		line_length;
-// 	int		endian;
-// }				t_img;
 
 typedef struct win
 {

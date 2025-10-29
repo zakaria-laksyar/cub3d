@@ -6,7 +6,7 @@
 /*   By: zalaksya <zalaksya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/20 09:24:01 by zalaksya          #+#    #+#             */
-/*   Updated: 2025/10/25 14:18:28 by zalaksya         ###   ########.fr       */
+/*   Updated: 2025/10/28 10:17:58 by zalaksya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -220,8 +220,8 @@ void key(void* param)
         cub->player->angle += (M_PI / 2) * M_PI / 180;
     if (mlx_is_key_down(cub->mlx->mlx, MLX_KEY_LEFT))
         cub->player->angle -= (M_PI / 2) * M_PI / 180;
-    dap(cub);
-    render_player(cub); 
+    // dap(cub);
+    // render_player(cub); 
 }
 
 

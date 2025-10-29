@@ -6,6 +6,7 @@
         "random": "c",
         "limits": "c",
         "stddef.h": "c",
-        "typeinfo": "c"
+        "typeinfo": "c",
+        "mlx42.h": "c"
     }
 }
