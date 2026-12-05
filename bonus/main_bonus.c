@@ -25,14 +25,14 @@ int	main(int ac, char **av)
 		return (free_t_cub(cub), 1);
 	if (!init_game(cub))
 		return (free_cub(cub), free_t_cub(cub), 1);
-	mlx_hook(cub->win, 2, 1L << 0, key_press, cub);
-	mlx_hook(cub->win, 3, 1L << 1, key_release, cub);
-	mlx_hook(cub->win, 17, 1L << 17, close_window, cub);
-	mlx_mouse_hide(cub->mlx, cub->win);
-	mlx_hook(cub->win, 6, 1L << 6, mouse_move, cub);
+	mlx_hook(cub->win, MLX_KEY_PRESS, MLX_KEY_PRESS_MASK, key_press, cub);
+	mlx_hook(cub->win, MLX_KEY_RELEASE, MLX_KEY_RELEASE_MASK,
+		key_release, cub);
+	mlx_hook(cub->win, MLX_WINDOW_CLOSE, MLX_WINDOW_CLOSE_MASK,
+		close_window, cub);
+	capture_mouse(cub);
+	mlx_hook(cub->win, MLX_MOUSE_MOVE, MLX_MOUSE_MOVE_MASK, mouse_move, cub);
 	mlx_loop_hook(cub->mlx, render, cub);
 	mlx_loop(cub->mlx);
-	free_t_cub(cub);
-	free_cub(cub);
-	return (0);
+	return (close_window(cub));
 }

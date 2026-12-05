@@ -84,6 +84,6 @@ int	render(t_cub *cub)
 {
 	update_player_pos(cub);
 	cast_all_rays(cub);
-	mlx_put_image_to_window(cub->mlx, cub->win, cub->img, 0, 0);
+	cub_mlx_present(cub->mlx, cub->win, cub->img);
 	return (0);
 }

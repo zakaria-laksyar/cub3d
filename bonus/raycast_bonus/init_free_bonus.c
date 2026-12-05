@@ -19,16 +19,24 @@ int	check_tex(t_textures *tex)
 
 void	free_cub(t_cub *cub)
 {
-	if (cub->mlx)
-	{
-		if (cub->win)
-			mlx_destroy_window(cub->mlx, cub->win);
-		if (cub->img)
-			mlx_destroy_image(cub->mlx, cub->img);
-		if (cub->mlx)
-			mlx_destroy_display(cub->mlx);
-		free(cub->mlx);
-	}
+	if (!cub->mlx)
+		return ;
+	if (cub->win)
+		mlx_destroy_window(cub->mlx, cub->win);
+	if (cub->img)
+		mlx_destroy_image(cub->mlx, cub->img);
+	if (cub->tex->ea.img)
+		mlx_destroy_image(cub->mlx, cub->tex->ea.img);
+	if (cub->tex->no.img)
+		mlx_destroy_image(cub->mlx, cub->tex->no.img);
+	if (cub->tex->so.img)
+		mlx_destroy_image(cub->mlx, cub->tex->so.img);
+	if (cub->tex->we.img)
+		mlx_destroy_image(cub->mlx, cub->tex->we.img);
+#ifndef __APPLE__
+	mlx_destroy_display(cub->mlx);
+	free(cub->mlx);
+#endif
 }
 
 int	init_textures(t_cub *cub)
@@ -58,26 +66,20 @@ int	init_mlx(t_cub *cub)
 {
 	cub->mlx = mlx_init();
 	if (!cub->mlx)
-		return (0);
+		return (ft_putendl_fd("Error\nCould not initialize MiniLibX", 2), 0);
 	if (!init_textures(cub))
 		return (0);
 	cub->win = mlx_new_window(cub->mlx, cub->map->windows_width,
 			cub->map->windows_height, "Cub3D");
 	if (!cub->win)
-		return (free(cub->mlx), 0);
+		return (0);
 	cub->img = mlx_new_image(cub->mlx, cub->map->windows_width,
 			cub->map->windows_height);
 	if (!cub->img)
-		return (mlx_destroy_window(cub->mlx, cub->win), 0);
+		return (0);
 	cub->addr = mlx_get_data_addr(cub->img, &cub->bpp, &cub->line_length,
 			&cub->endian);
-	if (!cub->addr)
-	{
-		mlx_destroy_image(cub->mlx, cub->img);
-		mlx_destroy_window(cub->mlx, cub->win);
-		return (0);
-	}
-	return (1);
+	return (cub->addr != NULL);
 }
 
 int	init_game(t_cub *cub)
@@ -94,6 +96,7 @@ int	init_game(t_cub *cub)
 	cub->player->radius = 4;
 	cub->player->turn_directions = 0;
 	cub->player->walk_directions = 0;
+	cub->player->side_directions = 0;
 	cub->player->move_speed = 0.09;
 	cub->player->rotation_speed = 4 * (M_PI / 180);
 	cub->player->fov = 60 * (M_PI / 180);

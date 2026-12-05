@@ -26,10 +26,7 @@ void	my_mlx_pixel_put(t_cub *game, int x, int y, int color)
 int	key_press(int keycode, t_cub *game)
 {
 	if (keycode == ESC_KEY)
-	{
-		free_cub(game);
-		exit(0);
-	}
+		return (close_window(game));
 	if (keycode == W_KEY)
 		game->player->walk_directions = 1;
 	if (keycode == S_KEY)
@@ -59,6 +56,7 @@ int	key_release(int keycode, t_cub *game)
 int	close_window(t_cub *game)
 {
 	free_cub(game);
+	free_t_cub(game);
 	exit(0);
 	return (0);
 }

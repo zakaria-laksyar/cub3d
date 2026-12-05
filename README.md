@@ -1,174 +1,120 @@
 # cub3D
 
-A 42 School project inspired by Wolfenstein 3D. cub3D is a first-person 3D maze renderer written in C using raycasting and the MiniLibX graphics library.
+cub3D is a first-person maze renderer written in C for 42 School and inspired by Wolfenstein 3D. It uses raycasting to draw textured walls from a 2D map. The bonus version adds a minimap and mouse look.
 
-## Features
+## 1. Install the build tools
 
-- Real-time raycasting and textured walls.
-- Player movement and camera rotation.
-- Map parsing and validation using `.cub` files.
-- Configurable wall textures, floor and ceiling colors.
-- Separate mandatory and bonus versions.
-- Minimap in the bonus version.
-- AddressSanitizer enabled for memory debugging.
+The Makefile automatically builds the bundled MiniLibX for your platform.
 
-## Requirements
+### Linux
 
-- Linux or a Linux environment with an X11 display.
-- C compiler (`cc`), Make and MiniLibX in the `mlx/` directory.
-- X11, Xext, math and zlib libraries.
+On Debian or Ubuntu, install the compiler, Make, and the X11 development libraries.
 
-On Ubuntu/Debian, install the dependencies:
-
-```bash
+```sh
 sudo apt update
-sudo apt install build-essential libx11-dev libxext-dev zlib1g-dev
+sudo apt install git build-essential libx11-dev libxext-dev zlib1g-dev
 ```
 
-If you are using a 42 School workstation without sudo, the dependencies must already be installed or provided by the administrator.
+Run the game from a graphical session with X11 or XWayland available.
 
-## Installation and compilation
+### macOS
 
-From the root of the repository, build the mandatory version:
+Install the Xcode Command Line Tools. They include the C and Swift compilers used by the native Metal version of MiniLibX.
 
-```bash
+```sh
+xcode-select --install
+```
+
+## 2. Get the project
+
+If you already have a copy, open a terminal in the directory that contains the `Makefile`. Otherwise, clone the repository and enter it.
+
+```sh
+git clone https://github.com/zakaria-laksyar/cub3d.git
+cd cub3d
+```
+
+## 3. Build and run
+
+Build the mandatory version and open the bundled [hyper.cub](hyper.cub) map.
+
+```sh
 make
+./cub3D hyper.cub
 ```
 
-Build the bonus version:
+For mouse look and the minimap, build the bonus version and try [hard_map.cub](hard_map.cub).
 
-```bash
+```sh
 make bonus
+./cub3D_bonus hard_map.cub
 ```
 
-The Makefile automatically builds MiniLibX when its static library is missing. The executables are `cub3D` and `cub3D_bonus`, respectively.
+Both executables accept either map. Run them from the repository root so the relative paths in the maps resolve to the `Textures/` directory.
 
-## Usage
+## Controls
 
-```bash
-./cub3D path/to/map.cub
-```
-
-For the bonus version:
-
-```bash
-./cub3D_bonus path/to/map.cub
-```
-
-Replace `path/to/map.cub` with the actual path to your map file. Run the program in an environment with a working graphical display.
-
-### Controls
-
-The standard cub3D controls are:
-
-| Key | Action |
+| Input | Action |
 | --- | --- |
-| W | Move forward |
-| S | Move backward |
-| A | Move left |
-| D | Move right |
-| Left arrow | Rotate left |
-| Right arrow | Rotate right |
-| Esc | Exit |
+| **W** / **S** | Move forward / backward |
+| **A** / **D** | Strafe left / right |
+| **←** / **→** | Turn left / right |
+| **Mouse** | Turn left / right in the bonus version |
+| **Esc** | Quit |
 
-Actual key bindings depend on the implementation in `input.c` and `input_bonus.c`.
+## Create a map
 
-## Map format
+Run this from the repository root to create `my_map.cub` with the included textures and open it.
 
-A `.cub` file defines four wall textures, floor and ceiling colors, and the layout of the maze.
-
-```text
-NO ./textures/north.xpm
-SO ./textures/south.xpm
-WE ./textures/west.xpm
-EA ./textures/east.xpm
-
+```sh
+printf '%s' 'NO Textures/1.xpm
+SO Textures/2.xpm
+WE Textures/3.xpm
+EA Textures/4.xpm
 F 100,100,100
 C 135,206,235
 
 1111111
 1000001
+1011001
 100N001
-1000001
-1111111
+1111111' > my_map.cub
+
+./cub3D my_map.cub
 ```
 
-Texture paths above are examples and must point to existing texture files.
+- Put the six settings before the maze. Use one XPM path for each wall direction (`NO`, `SO`, `WE`, `EA`), one floor color (`F`), and one ceiling color (`C`). Write colors as three comma-separated integers from 0 to 255.
+- Use `1` for walls, `0` for walkable tiles, and spaces for the void outside the maze. Enclose the walkable area with walls and keep the map rows together.
+- Place exactly one player marker. Use `N`, `S`, `E`, or `W` to set the starting direction.
+- End the file immediately after the last tile. The parser rejects a trailing newline.
+- Relative texture paths resolve from the directory where you launch the executable.
 
-| Symbol | Meaning |
+## Troubleshooting
+
+| Symptom | What to check |
 | --- | --- |
-| `1` | Wall |
-| `0` | Walkable space |
-| `N`, `S`, `E`, `W` | Player starting position and orientation |
-| Space | Outside or unused map area |
+| The compiler cannot find X11 headers on Linux | Install the development packages in the Linux setup step and rerun `make`. |
+| `Could not initialize MiniLibX` on Linux | Launch the game from a terminal in a graphical session with access to an X11 display. |
+| macOS cannot load `libmlx.dylib` | Run `make clean` followed by `make` or `make bonus`. Keep `minilibx_mms_20200219/libmlx.dylib` in its original location relative to the executable. |
+| `failed to open texture` | Run from the repository root for the bundled maps. For a custom map, check the texture paths and capitalization. |
+| `invalid map` or `invalid elements number` | Check the six settings, the wall boundary, the single player marker, and the end of the file against the example above. |
 
-The map must be enclosed by walls, contain exactly one player starting position, and use valid texture paths and RGB values between 0 and 255.
+## Make targets
 
-## Project structure
-
-```text
-.
-├── Makefile
-├── mlx/                     # MiniLibX graphics library
-├── mandatory/
-│   ├── cub3d.h
-│   ├── main.c
-│   ├── parsing.c
-│   ├── utils/               # Map parsing and validation
-│   ├── libft_utils/         # Utility functions
-│   ├── helpers/             # Shared helper functions
-│   └── raycast/             # Rendering, player and input
-└── bonus/
-    ├── cub3d_bonus.h
-    ├── main_bonus.c
-    ├── parsing_bonus.c
-    ├── utils_bonus/
-    ├── libft_utils_bonus/
-    ├── helpers_bonus/
-    └── raycast_bonus/       # Raycasting and minimap rendering
-```
-
-## How raycasting works
-
-Raycasting creates a 3D perspective from a two-dimensional map. For each vertical screen column, a ray is projected from the player's position until it intersects a wall. The distance to that wall determines the height of the rendered wall slice. Wall textures and floor and ceiling colors complete the scene.
-
-## Makefile commands
-
-| Command | Description |
+| Command | Effect |
 | --- | --- |
-| `make` or `make all` | Build the mandatory executable. |
-| `make bonus` | Build the bonus executable. |
-| `make clean` | Remove both versions' object files and clean MiniLibX build files. |
-| `make clean_mandatory` | Remove mandatory object files. |
-| `make clean_bonus` | Remove bonus object files. |
-| `make fclean` | Remove both executables and their object files. |
-| `make fclean_mandatory` | Remove mandatory executable and object files. |
-| `make fclean_bonus` | Remove bonus executable and object files. |
-| `make re` | Remove both versions' executables and objects, then rebuild the mandatory version. |
+| `make` | Build `cub3D`. |
+| `make bonus` | Build `cub3D_bonus`. |
+| `make clean` | Remove project object files and clean the selected MiniLibX build. |
+| `make fclean` | Remove both executables and their project object files. |
+| `make re` | Remove both executables and their project object files, then rebuild `cub3D`. |
 
-To rebuild the bonus version from scratch:
+## Source layout
 
-```bash
-make fclean_bonus
-make bonus
-```
-
-## Compilation flags
-
-```text
--Wall -Wextra -Werror -fsanitize=address -g
-```
-
-These flags enable compiler warnings, treat warnings as errors, enable AddressSanitizer to detect memory errors, and include debugging information.
-
-## Learning objectives
-
-- Graphics programming in C with MiniLibX.
-- Raycasting and basic 3D mathematics.
-- File parsing and input validation.
-- Event handling and real-time rendering.
-- Memory management and debugging.
-
-## Acknowledgements
-
-Developed as part of the 42 School curriculum, inspired by Wolfenstein 3D.
+| Path | Contents |
+| --- | --- |
+| `mandatory/` | Map parsing, raycasting, and keyboard controls |
+| `bonus/` | Bonus build with a minimap and mouse input |
+| `Textures/` | XPM wall textures used by the sample maps |
+| `mlx/` | X11 MiniLibX for Linux |
+| `minilibx_mms_20200219/` | Native Metal MiniLibX for macOS |

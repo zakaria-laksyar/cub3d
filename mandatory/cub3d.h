@@ -18,19 +18,8 @@
 # include <math.h>
 # include <fcntl.h>
 # include <limits.h>
-# include "../mlx/mlx.h"
+# include "../mlx_platform.h"
 
-# define W_KEY 119
-
-# define S_KEY 115
-# define A_KEY 97
-# define D_KEY 100
-# define ESC_KEY 65307
-# define UP_ARROW 65362
-# define DOWN_ARROW 65364
-# define LEFT 65361
-# define RIGHT 65363
-# define SPACE 32
 # define BUFFER_SIZE 100
 
 typedef struct s_dda

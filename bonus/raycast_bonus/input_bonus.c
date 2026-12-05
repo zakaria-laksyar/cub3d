@@ -12,22 +12,43 @@
 
 #include "../cub3d_bonus.h"
 
+static void	center_mouse(t_cub *cub)
+{
+#ifdef __APPLE__
+	mlx_mouse_move(cub->win, cub->map->windows_width / 2,
+		cub->map->windows_height / 2);
+#else
+	mlx_mouse_move(cub->mlx, cub->win, cub->map->windows_width / 2,
+		cub->map->windows_height / 2);
+#endif
+}
+
+void	capture_mouse(t_cub *cub)
+{
+	center_mouse(cub);
+#ifdef __APPLE__
+	mlx_mouse_hide();
+#else
+	mlx_mouse_hide(cub->mlx, cub->win);
+#endif
+}
+
 int	mouse_move(int x, int y, t_cub *cub)
 {
-	(void)y;
-	cub->player->rotation_angle += (x - cub->map->windows_width / 2) * 0.0008;
-	mlx_mouse_move(cub->mlx, cub->win,
-		cub->map->windows_width / 2, cub->map->windows_height / 2);
+	int	center_x;
+
+	center_x = cub->map->windows_width / 2;
+	if (x == center_x && y == (int)(cub->map->windows_height / 2))
+		return (0);
+	cub->player->rotation_angle += (x - center_x) * 0.0008;
+	center_mouse(cub);
 	return (0);
 }
 
 int	key_press(int keycode, t_cub *game)
 {
 	if (keycode == ESC_KEY)
-	{
-		free_cub(game);
-		exit(0);
-	}
+		return (close_window(game));
 	if (keycode == W_KEY)
 		game->player->walk_directions = 1;
 	if (keycode == S_KEY)
@@ -56,7 +77,13 @@ int	key_release(int keycode, t_cub *game)
 
 int	close_window(t_cub *game)
 {
+#ifdef __APPLE__
+	mlx_mouse_show();
+#else
+	mlx_mouse_show(game->mlx, game->win);
+#endif
 	free_cub(game);
+	free_t_cub(game);
 	exit(0);
 	return (0);
 }

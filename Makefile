@@ -1,11 +1,25 @@
 NAME            = cub3D
 NAME_BONUS      = cub3D_bonus
 CC              = cc
-CFLAGS          = -Wall -Wextra -Werror -fsanitize=address -g
+CFLAGS          = -Wall -Wextra -Werror -std=gnu17
 
-MLX_DIR         = ./mlx
-MLX_A           = $(MLX_DIR)/libmlx_Linux.a
-LDFLAGS         = -L$(MLX_DIR) -lmlx_Linux -lXext -lX11 -lm -lz
+UNAME           := $(shell uname -s)
+
+ifeq ($(UNAME),Darwin)
+MLX_DIR         = minilibx_mms_20200219
+MLX_LIB         = $(MLX_DIR)/libmlx.dylib
+MLX_LDLIBS      = -Wl,-rpath,@executable_path/$(MLX_DIR)
+MLX_SOURCES     = $(wildcard $(MLX_DIR)/*.swift $(MLX_DIR)/*.c) $(MLX_DIR)/Makefile
+else ifeq ($(UNAME),Linux)
+MLX_DIR         = mlx
+MLX_LIB         = $(MLX_DIR)/libmlx.a
+MLX_LDLIBS      = -lXext -lX11 -lm -lz
+MLX_SOURCES     = $(wildcard $(MLX_DIR)/*.c $(MLX_DIR)/*.h) \
+	$(MLX_DIR)/Makefile $(MLX_DIR)/Makefile.mk $(MLX_DIR)/configure \
+	$(MLX_DIR)/test/Makefile.mk
+else
+$(error Unsupported operating system $(UNAME))
+endif
 
 SRC_MANDATORY = \
 	mandatory/main.c \
@@ -60,29 +74,30 @@ OBJ_BONUS     = $(SRC_BONUS:.c=.o)
 
 HDR_MANDATORY = mandatory/cub3d.h
 HDR_BONUS     = bonus/cub3d_bonus.h
+HDR_MLX       = mlx_platform.h $(MLX_DIR)/mlx.h
 
 all: $(NAME)
 
-$(NAME): $(OBJ_MANDATORY) $(MLX_A)
-	$(CC) $(CFLAGS) $(OBJ_MANDATORY) $(MLX_A) $(LDFLAGS) -o $(NAME)
+$(NAME): $(OBJ_MANDATORY) $(MLX_LIB)
+	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(MLX_LDLIBS) $(LDLIBS)
 
 bonus: $(NAME_BONUS)
 
-$(NAME_BONUS): $(OBJ_BONUS) $(MLX_A)
-	$(CC) $(CFLAGS) $(OBJ_BONUS) $(MLX_A) $(LDFLAGS) -o $(NAME_BONUS)
+$(NAME_BONUS): $(OBJ_BONUS) $(MLX_LIB)
+	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(MLX_LDLIBS) $(LDLIBS)
 
-$(MLX_A):
-	make -C $(MLX_DIR)
+$(MLX_LIB): $(MLX_SOURCES) $(MLX_DIR)/mlx.h
+	$(MAKE) -C $(MLX_DIR)
 
-%.o: %.c $(HDR_MANDATORY)
-	$(CC) $(CFLAGS) -c $< -o $@
+$(OBJ_MANDATORY): %.o: %.c $(HDR_MANDATORY) $(HDR_MLX)
+	$(CC) $(CFLAGS) $(CPPFLAGS) -I$(MLX_DIR) -c $< -o $@
 
-bonus/%.o: bonus/%.c $(HDR_BONUS)
-	$(CC) $(CFLAGS) -c $< -o $@
+$(OBJ_BONUS): %.o: %.c $(HDR_BONUS) $(HDR_MLX)
+	$(CC) $(CFLAGS) $(CPPFLAGS) -I$(MLX_DIR) -c $< -o $@
 
 
 clean: clean_mandatory clean_bonus
-	make -C $(MLX_DIR) clean
+	$(MAKE) -C $(MLX_DIR) clean
 
 clean_mandatory:
 	rm -f $(OBJ_MANDATORY)
@@ -99,6 +114,8 @@ fclean_mandatory: clean_mandatory
 fclean_bonus: clean_bonus
 	rm -f $(NAME_BONUS)
 
-re: fclean all
+re: fclean
+	$(MAKE) all
 
 .PHONY: all bonus clean clean_mandatory clean_bonus fclean fclean_mandatory fclean_bonus re
+.DELETE_ON_ERROR:

@@ -18,18 +18,8 @@
 # include <math.h>
 # include <fcntl.h>
 # include <limits.h>
-# include "../mlx/mlx.h"
+# include "../mlx_platform.h"
 
-# define W_KEY 119
-# define S_KEY 115
-# define A_KEY 97
-# define D_KEY 100
-# define ESC_KEY 65307
-# define UP_ARROW 65362
-# define DOWN_ARROW 65364
-# define LEFT 65361
-# define RIGHT 65363
-# define SPACE 32
 # define BUFFER_SIZE 100
 
 typedef struct s_dda
@@ -188,6 +178,7 @@ int		check_east_texture(char *str, t_cub *cub);
 char	*ft_strndup(char const *str, size_t len);
 int		merge_floor_color(char *str, t_cub *cub);
 int		mouse_move(int x, int y, t_cub *cub);
+void	capture_mouse(t_cub *cub);
 int		key_release(int keycode, t_cub *game);
 char	*ft_strjoin(char *s1, const char *s2);
 int		key_press(int keycode, t_cub *game);
